@@ -3,8 +3,8 @@
 const MAX_MSGS = 30, MAX_CHARS = 12000;
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
-  const key = process.env.ANTHROPIC_API_KEY;
-  if (!key) return res.status(503).json({ error: 'Lupa is not switched on yet' });
+  const key = (process.env.ANTHROPIC_API_KEY || '').trim();
+  if (!key) return res.status(503).json({ error: 'Lupa is not switched on yet', why: process.env.ANTHROPIC_API_KEY === undefined ? 'key missing' : 'key empty', env: process.env.VERCEL_ENV || 'local' });
   let { messages, quick } = req.body || {};
   if (!Array.isArray(messages) || !messages.length) return res.status(400).json({ error: 'No messages' });
   messages = messages.slice(-MAX_MSGS).map(m => ({
