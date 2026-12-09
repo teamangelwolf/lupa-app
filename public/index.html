@@ -288,6 +288,9 @@ h1{font-size:clamp(38px,min(12vw,7dvh),58px)}
   .note{font-size:12.5px}
 }
 .screen>.wpanel+h1{margin-top:-6px}
+.wpanel.hero{cursor:default;background:#0D0D0D;overflow:hidden}
+.wpanel.hero img{display:block;width:100%;height:42dvh;min-height:260px;object-fit:cover;object-position:50% 40%}
+@media(min-width:600px){.wpanel.hero img{height:46dvh}}
 
 </style>
 </head>
@@ -376,8 +379,8 @@ function render(){
   {const done=MS.filter(x=>x.done).length;let f=null;if(k==='mod')f=MS[WK.cur].step/8;else if(k==='demo')f=D.step/7;else if(k==='gift')f=G.step/4;else if(S.step<7)f=(S.step+(k==='story'?S.story/3:0))/6;$('dots').innerHTML=f===null?`<span class="stat">${done}/4 badges</span>`:`<div class="wpath" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(f*100)}">${'WOLF'.split('').map((l,i)=>{const p=Math.max(0,Math.min(1,f*4-i));return `<div class="${p>=1?'on':p>0?'now':''}"><b><i style="width:${Math.round(p*100)}%"></i></b><span>${l}</span></div>`}).join('')}</div>`;}
   const sc=$('screen'),ft=$('foot');ft.style.display='flex';ft.className='foot';
   if(k==='welcome'){
-    sc.innerHTML=`<button type="button" class="wpanel pop" id="wave" aria-label="Lupa, a small black wolf in a purple hoodie, waves hello. Tap to wave again"><video src="lupa-panel.mp4" poster="lupa-panel.jpg" muted playsinline preload="auto" aria-hidden="true"></video></button><h1>Every wolf needs a pack.</h1><p class="soft">Meet Lupa, Team AngelWolf's guide to being an Includer. It takes about two minutes.</p><p class="note">This is a test for adult testers. Please don't enter anything private.</p>`;
-    {const v=sc.querySelector('#wave video'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;const play=()=>{v.currentTime=0;v.play().catch(()=>{})};if(!still)setTimeout(play,400);$('wave').onclick=play;}
+    sc.innerHTML=`<div class="wpanel hero pop"><img src="lupa-hero.jpg" width="880" height="920" alt="Lupa, a small black wolf in a purple hoodie, standing in the Team AngelWolf control room" fetchpriority="high"></div><h1>Every wolf needs a pack.</h1><p class="soft">Meet Lupa, Team AngelWolf's guide to being an Includer. It takes about two minutes.</p><p class="note">This is a test for adult testers. Please don't enter anything private.</p>`;
+    
     ft.innerHTML=`<button class="btn" id="go">Meet Lupa</button>`;$('go').onclick=()=>go(1);
   }
   if(k==='story'){
