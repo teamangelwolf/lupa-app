@@ -22,12 +22,14 @@ export default async function handler(req, res) {
         messages
       })
     });
-    const j = await r.json();
-    if (!r.ok) return res.status(502).json({ error: (j.error && j.error.message) || 'Upstream error' });
+    const raw = await r.text();
+    let j = {};
+    try { j = JSON.parse(raw); } catch (e) {}
+    if (!r.ok) return res.status(502).json({ error: (j.error && j.error.message) || ('Upstream ' + r.status), status: r.status });
     const text = (j.content || []).filter(c => c.type === 'text').map(c => c.text).join('');
     res.setHeader('Cache-Control', 'no-store');
     return res.status(200).json({ text });
   } catch (e) {
-    return res.status(502).json({ error: 'Lupa could not be reached' });
+    return res.status(502).json({ error: 'Lupa could not be reached', detail: String(e && e.message || e).slice(0, 200) });
   }
 }
