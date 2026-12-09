@@ -1,0 +1,1 @@
+{ "name": "lupa-app", "private": true, "version": "2.0.0", "description": "Team AngelWolf | Lupa App V2", "engines": { "node": "22.x" } }

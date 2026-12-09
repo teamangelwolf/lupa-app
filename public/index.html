@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lupa | Team AngelWolf</title>
+<meta name="description" content="Meet Lupa, your Team AngelWolf guide to being an Includer.">
+<link rel="icon" href="lupa-head.png">
+
+<style>
+/* VOICE: warm, plain, a friendly guide for families and Includers; never pushy.
+   IDEA: Lupa's den, a phone app that greets you, learns how you like information, then hands you a first mission.
+   PICTURE: Lupa herself on a soft purple moon, the same figure from the official reference sheet.
+   COLOUR and TYPE: LXW Purple #7B5EA7 dominant, Pack Black #0D0D0D, white; Wolf Red only on the pledge. Lexend (built for easy reading).
+   LAYOUT: one phone-width column, one task per screen, big 52px targets, progress dots on top. */
+:root{color-scheme:light;--bg:light-dark(#EEE8F6,#0F0B16);--card:light-dark(#FFFFFF,#1B1525);--ink:light-dark(#0D0D0D,#F3EFFA);--soft:light-dark(#5B5266,#B9AFC8);--line:light-dark(#DDD3EA,#33294A);--p:#7B5EA7;--p2:light-dark(#EFE8F8,#2A2140);--hl:#55407A;--hl2:#3B2C55;--hlt:#EFE8F8;--cw:#55407A;--cw2:#3B2C55;--co:#7B5EA7;--co2:#55407A;--cl:#FFFFFF;--cl2:#B8B8B4;--cf:#D9D9D9;--cf2:#B8B8B4;--red:var(--hl);--fs:17px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--fs)/1.55 Lexend,system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;justify-content:center}
+body.big{--fs:20px}
+.app{width:100%;max-width:440px;height:100vh;height:100dvh;background:var(--card);display:flex;flex-direction:column;position:relative}
+@media(min-width:600px){body{padding:28px 0}.app{min-height:0;height:min(880px,calc(100vh - 56px));border-radius:32px;box-shadow:0 20px 60px #2a174a33;overflow:hidden}}
+.top{display:flex;align-items:center;gap:10px;padding:16px 20px 8px}
+.top .back{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:20px;cursor:pointer}
+.dots{display:flex;gap:6px;flex:1;justify-content:center}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--p);width:22px;border-radius:8px}
+.tag{font-size:12.5px;color:var(--soft);white-space:nowrap}
+.screen{flex:1;min-height:0;overflow-y:auto;padding:8px 24px 24px;display:flex;flex-direction:column;gap:16px}
+h1{font-size:clamp(28px,7vw,36px);line-height:1.08;margin:0;font-weight:800;text-wrap:balance}
+h2{font-size:24px;line-height:1.15;margin:0;font-weight:700;text-wrap:balance}
+p{margin:0}.soft{color:var(--soft)}
+.moon{align-self:center;width:min(300px,78%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,#B9A3DB,#7B5EA7 70%);display:grid;place-items:end center;overflow:hidden;position:relative}
+.moon img{width:56%;margin-bottom:-2%;filter:drop-shadow(0 10px 14px #1d0f3555)}
+.moon.sm{width:120px}
+.moon.wave{border:0;padding:0;cursor:pointer;place-items:center}.moon.wave video{width:100%;height:100%;object-fit:cover;transform:scale(1.12) translateY(9%);display:block}
+.bubble{background:var(--p2);border-radius:20px 20px 20px 6px;padding:14px 16px;font-size:1.02em}
+.btn{min-height:52px;border-radius:16px;border:0;background:var(--p);color:#fff;font:600 1em Lexend,sans-serif;cursor:pointer;padding:12px 18px;width:100%}
+.btn.ghost{background:none;color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible,.opt:focus-within{outline:3px solid #55407A;outline-offset:2px}
+.foot{padding:12px 24px 22px;display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line)}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer;min-height:56px}
+.opt input{width:22px;height:22px;accent-color:var(--p);flex:none}
+.opt b{display:block;font-weight:600}.opt small{color:var(--soft);font-size:13.5px}
+.opt.sel .kicker{color:#5A4386}.opt.sel{border-color:var(--p);background:var(--p2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 16px;border-radius:22px;border:1.5px solid var(--line);background:none;color:var(--ink);font:500 .95em Lexend,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--p);border-color:var(--p);color:#fff}
+label.f{display:grid;gap:6px;font-weight:600}
+input[type=text],textarea{font:16px Lexend,sans-serif;padding:14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.note{font-size:13.5px;color:var(--soft);border-left:3px solid var(--p);padding-left:10px}
+.hold{-webkit-appearance:none;appearance:none;padding:0;margin:0 auto;display:grid;place-items:center;box-sizing:border-box;flex:none;align-self:center;width:200px;height:200px;border-radius:50%;border:0;background:var(--p2);position:relative;cursor:pointer;color:var(--ink);font:700 18px Lexend,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+.hold svg{position:absolute;top:0;left:0;width:100%;height:100%;display:block;transform:rotate(-90deg);pointer-events:none}
+.hold span{position:relative;display:block;padding:0 26px;text-align:center;line-height:1.25;color:#55407A;font-size:20px}
+.pledge{text-align:center;font-weight:800;font-size:1.35em;line-height:1.2}
+.pledge em{font-style:normal;color:var(--cw)}
+.mission{border-radius:18px;padding:16px;background:var(--p);color:#fff;display:grid;gap:6px}
+.mission small{opacity:1}
+.mission{flex:none;width:100%;box-shadow:0 5px 0 #55407A}
+.install{flex:none;border:2px solid var(--line);border-radius:16px;padding:6px 14px}.install p{margin:6px 0}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{border:1.5px solid var(--line);border-radius:16px;padding:14px;background:none;color:var(--ink);text-align:left;font:inherit;cursor:pointer;min-height:92px}
+.tile:disabled{opacity:.55;cursor:default}.tile b{display:block;font-weight:700}.tile small{color:var(--soft);font-size:13px}
+.club{display:grid;gap:8px}
+.tier{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
+.tier b{font-weight:700}.tier>span:first-child{flex:1 1 auto}.tier>span:last-child{flex:none;white-space:nowrap;font-weight:600;color:var(--p);font-size:.9em}
+.chat{display:flex;flex-direction:column;gap:10px;flex:1}
+.msg{max-width:86%;padding:12px 14px;border-radius:18px;white-space:pre-wrap}
+.msg.me{align-self:flex-end;background:var(--p);color:#fff;border-radius:18px 18px 6px 18px}
+.msg.lu{align-self:flex-start;background:var(--p2);border-radius:18px 18px 18px 6px}
+.speak{border:0;background:none;color:var(--p);font:600 13.5px Lexend;cursor:pointer;padding:6px 0;min-height:32px}
+.askrow{display:flex;gap:8px}.askrow input{flex:1}.askrow .btn{width:auto}
+.sugg{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.sugg .chip{flex:none}
+.stars{display:flex;gap:6px}.stars button{width:48px;height:48px;border-radius:12px;border:1.5px solid var(--line);background:none;color:var(--ink);font:700 18px Lexend;cursor:pointer}
+.stars button[aria-pressed=true]{background:var(--p);color:#fff;border-color:var(--p)}
+.easy .hide-easy{display:none}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.screen>*{animation:rise .35s ease both}
+@media(prefers-reduced-motion:reduce){.screen>*{animation:none}}
+.wk{border-radius:18px;padding:16px;border:2px solid var(--p);background:var(--p2);display:grid;gap:6px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;width:100%}
+.wk small{color:var(--p);font-weight:700;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase}.wk b{font-size:1.15em}
+.kicker{font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--p)}
+.pcard{border:1.5px solid var(--line);border-radius:16px;padding:14px;background:none;color:var(--ink);text-align:left;font:inherit;cursor:pointer;display:grid;gap:4px}
+.pcard b{font-size:1.15em}.pcard .kicker{display:flex;justify-content:space-between}
+.stage{border-radius:18px;padding:18px 12px;background:linear-gradient(135deg,#1b1427,#7B5EA7);color:#fff;display:grid;gap:12px}
+.ppl{display:flex;justify-content:center;gap:10px;align-items:flex-end}
+.ppl div{display:grid;justify-items:center;gap:4px;font-size:12.5px;transition:transform .5s}
+.ppl span{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#0d0d0d;font-weight:800}
+.ppl .lead span{background:var(--hl);color:#fff}.ppl.open span{box-shadow:0 0 0 4px #B9A3DB}
+.ppl.partly .lead{opacity:.8;transform:translateY(10px)}.ppl.closed .lead{opacity:.55;transform:translateY(20px)}.ppl.closed .lead span{outline:2px dashed #fff;outline-offset:3px}
+.stage p{text-align:center;font-weight:700;font-size:14px}
+.resp{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:none;color:var(--ink);text-align:left;font:500 .98em Lexend,sans-serif;cursor:pointer;min-height:52px}
+.resp[aria-pressed=true]{border-color:var(--p);background:var(--p);color:#fff}
+.result{border-radius:14px;padding:14px;background:var(--p2);display:grid;gap:4px}.result b{color:var(--p)}
+details summary{cursor:pointer;font-weight:700;min-height:40px;padding:8px 0}
+.gitem{border:1.5px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:8px}
+.gbtns{display:flex;gap:8px}.gbtns button{flex:1;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:none;color:var(--ink);font:600 14px Lexend,sans-serif;cursor:pointer}
+.gbtns button[aria-pressed=true]{background:var(--p);color:#fff;border-color:var(--p)}
+.ok{color:light-dark(#1d7a46,#6fdc9c);font-weight:700}.no{color:var(--red);font-weight:700}
+.mgrid{display:grid;gap:8px}.mbtn{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:none;color:var(--ink);font:500 14.5px Lexend,sans-serif;text-align:left;cursor:pointer;min-height:48px}
+.mbtn[aria-pressed=true]{border-color:var(--p);background:var(--p2)}.mbtn:disabled{opacity:.6;border-style:dashed}
+.seq{display:flex;gap:8px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px}.seq span{flex:1;font-size:14.5px}
+.seq button{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:none;color:var(--ink);font-size:18px;cursor:pointer}
+.seq button:disabled{opacity:.35}
+.chal{border-radius:18px;padding:18px;border:2px solid var(--red);display:grid;gap:8px;box-shadow:6px 6px 0 var(--p)}.chal b{font-size:1.25em;line-height:1.25}
+.give{font-size:14px;border-radius:14px;padding:12px 14px;background:var(--p2)}
+.wolf{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.wolf div{border:1.5px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center;display:grid}
+.wolf b{font-size:20px;line-height:1.1}.wolf small{font-size:11.5px;color:var(--soft)}.wolf .done{background:var(--p);border-color:var(--p);color:#fff}.wolf .done small{color:#fff}.wolf .now{border-color:var(--p);border-width:2px}
+.lockbox{border-radius:16px;padding:14px;background:var(--p2);display:grid;gap:6px}
+.lcard{border-radius:20px;padding:20px;border:1.5px solid var(--line);display:grid;gap:12px;min-height:260px;align-content:start}
+.quote{font-weight:700;color:var(--p);border-left:3px solid var(--red);padding-left:10px}
+.pips{display:flex;gap:6px;justify-content:center}.pips i{width:8px;height:8px;border-radius:50%;background:var(--line)}.pips i.on{background:var(--p)}
+.badge{align-self:center;width:120px;height:120px;border-radius:50%;background:var(--p);color:#fff;display:grid;place-items:center;font:800 56px Lexend,sans-serif;box-shadow:0 0 0 8px var(--p2),0 0 0 11px var(--red)}
+.wk.lock{border-style:dashed;background:none}
+.invite{border-radius:18px;border:1.5px solid var(--line);padding:14px;display:grid;gap:8px}
+.hunt{border:1.5px solid var(--line);border-radius:12px;padding:12px;background:none;color:var(--ink);text-align:left;font:500 15px Lexend,sans-serif;cursor:pointer;min-height:48px}
+.hunt[aria-pressed=true]{border-color:var(--red);background:var(--hlt)}
+.hunt:disabled{cursor:default}.hunt.isb{border-color:var(--red)}.hunt.notb{opacity:.75}
+.hx{font-size:14px;margin:-2px 4px 4px}
+.lf{position:relative;display:block}.lf img{display:block;width:100%;height:auto}.lf svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.lf .glow{mix-blend-mode:screen;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.7}50%{opacity:1}}
+.pop{animation:pop .55s cubic-bezier(.3,1.5,.6,1) both}
+@keyframes pop{from{opacity:0;transform:translateX(36px) scale(.85)}to{opacity:1;transform:none}}
+.react{display:flex;gap:10px;align-items:flex-end}.react .lf{width:84px;flex:none;border-radius:20px;background:radial-gradient(circle at 40% 35%,#B9A3DB,#7B5EA7 70%);overflow:hidden}
+.react .lf img{width:100%}.react .bubble{flex:1}
+.moon .lf{width:56%;margin-bottom:-2%}.moon .lf img{width:100%;margin:0;filter:drop-shadow(0 10px 14px #1d0f3555)}
+@media(prefers-reduced-motion:reduce){.pop{animation:fade .3s both}.lf .glow{animation:none}@keyframes fade{from{opacity:0}}}
+.mbtn2{height:44px;border-radius:22px;border:1px solid var(--line);background:none;color:var(--ink);font:600 14px Lexend,sans-serif;padding:0 14px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.sheet{position:absolute;inset:0;background:#1d0f3566;display:flex;align-items:flex-end;z-index:5}
+.sheet>div{background:var(--card);width:100%;border-radius:24px 24px 0 0;padding:18px 20px 22px;display:grid;gap:8px;max-height:88%;overflow-y:auto;animation:up .25s ease both}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet h3{margin:4px 0 2px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--p)}
+.mi{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:50px;border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;background:none;color:var(--ink);font:600 15.5px Lexend,sans-serif;text-align:left;cursor:pointer}
+.mi small{color:var(--soft);font-weight:500;font-size:13px}
+.mi[aria-checked=true]{border-color:var(--p);background:var(--p2)}
+@media(prefers-reduced-motion:reduce){.sheet>div{animation:none}}
+.btn{box-shadow:0 4px 0 #5A4386;transition:transform .08s,box-shadow .08s;letter-spacing:.02em;font-weight:700}
+.btn:active:not(:disabled){transform:translateY(4px);box-shadow:0 0 0 #5A4386}
+.btn.ghost{border:2px solid var(--line);box-shadow:0 4px 0 var(--line);color:var(--p)}
+.btn:disabled{background:#E2DDEA;color:#8A8199;box-shadow:0 4px 0 #CFC8DA;opacity:1}
+.opt,.resp,.pcard,.tile,.mi,.gitem,.hunt,.mbtn,.seq{border-width:2px;border-bottom-width:4px}
+.resp[aria-pressed=true]{background:var(--p2);color:var(--ink);border-color:var(--p)}
+.chip{border-width:2px;border-bottom-width:4px}
+.pbar{flex:1;height:14px;border-radius:8px;background:#E7E1EF;overflow:hidden;margin:0 4px}.pbar i{display:block;height:100%;background:var(--p);border-radius:8px;transition:width .4s;box-shadow:inset 0 3px 0 #ffffff44}
+.stat{font-weight:800;color:var(--p);font-size:15px}
+.say{display:flex;gap:8px;align-items:center}.say .lf{width:78px;flex:none}
+.sb{position:relative;border:2px solid var(--line);border-radius:16px;padding:12px 14px;font-size:20px;line-height:1.25;flex:1}
+.sb::before{content:"";position:absolute;left:-10px;top:50%;margin-top:-9px;border:9px solid transparent;border-right-color:var(--line);border-left:0}
+.sb::after{content:"";position:absolute;left:-7px;top:50%;margin-top:-7px;border:7px solid transparent;border-right-color:var(--card);border-left:0}
+.foot.fbar{border-top:0}.fbar.open{background:var(--p2)}.fbar.partly{background:#F1F1F1}.fbar.closed{background:var(--hlt)}
+.fbt{display:grid;gap:4px;padding:2px 0 4px}.fbt b{font-size:19px}.fbar.open .fbt b{color:#55407A}.fbar.partly .fbt b{color:#0D0D0D}.fbar.closed .fbt b{color:var(--hl2)}
+.fbt span{font-size:15px;color:#2b2233}
+.fbar.open .btn{background:#55407A;box-shadow:0 4px 0 #3B2C55}.fbar.partly .btn{background:#3D3D3D;box-shadow:0 4px 0 #0D0D0D}.fbar.closed .btn{background:var(--hl);box-shadow:0 4px 0 var(--hl2)}
+.path{display:grid;justify-items:center;gap:22px;padding:34px 0 8px;position:relative}
+.node{display:grid;justify-items:center;gap:8px;background:none;border:0;cursor:pointer;color:var(--ink);font:600 13px Lexend,sans-serif;position:relative}
+.node .c{width:74px;height:70px;border-radius:50%;display:grid;place-items:center;font:800 28px Lexend,sans-serif;background:#E2DDEA;color:#8A8199;box-shadow:0 7px 0 #CFC8DA}
+.node.done .c{background-color:var(--p);color:#fff;box-shadow:0 7px 0 #5A4386}
+.node.next .c{background:var(--red);color:#fff;box-shadow:0 7px 0 var(--hl2);outline:5px solid var(--hlt);outline-offset:4px}
+.node:active .c{transform:translateY(5px);box-shadow:0 2px 0 #0002}
+.node .start{position:absolute;top:-30px;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:2px 10px;font-weight:800;color:var(--red);font-size:12px;letter-spacing:.06em;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.pathlupa{position:absolute;width:104px;right:4px;top:150px}
+@media(prefers-reduced-motion:reduce){.node .start{animation:none}.btn,.pbar i{transition:none}}
+.pat-w{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2240%22%20height%3D%2240%22%3E%3Cpath%20d%3D%22M-10%2010%20L10%20-10%20M0%2040%20L40%200%20M30%2050%20L50%2030%22%20stroke%3D%22%23E10600%22%20stroke-width%3D%222.5%22/%3E%3C/svg%3E")}
+.patw-w{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2228%22%20height%3D%2228%22%3E%3Cpath%20d%3D%22M-7%207%20L7%20-7%20M0%2028%20L28%200%20M21%2035%20L35%2021%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%224%22/%3E%3C/svg%3E")}
+.patg-w{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2228%22%20height%3D%2228%22%3E%3Cpath%20d%3D%22M-7%207%20L7%20-7%20M0%2028%20L28%200%20M21%2035%20L35%2021%22%20stroke%3D%22%23FFFFFF80%22%20stroke-width%3D%224%22/%3E%3C/svg%3E")}
+.pat-o{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2256%22%20height%3D%2256%22%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%2228%22%20r%3D%228%22%20fill%3D%22none%22%20stroke%3D%22%237B5EA7%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%2228%22%20r%3D%2218%22%20fill%3D%22none%22%20stroke%3D%22%237B5EA7%22%20stroke-width%3D%223%22/%3E%3C/svg%3E")}
+.patw-o{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2256%22%20height%3D%2256%22%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%2228%22%20r%3D%228%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%2228%22%20r%3D%2218%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%223%22/%3E%3C/svg%3E")}
+.patg-o{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2256%22%20height%3D%2256%22%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%2228%22%20r%3D%228%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF80%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%2228%22%20r%3D%2218%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF80%22%20stroke-width%3D%223%22/%3E%3C/svg%3E")}
+.pat-l{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2244%22%20height%3D%2244%22%3E%3Cpath%20d%3D%22M10%2026%20V10%20H26%22%20fill%3D%22none%22%20stroke%3D%22%23B8B8B4%22%20stroke-width%3D%224%22/%3E%3Cpath%20d%3D%22M34%2018%20V34%20H18%22%20fill%3D%22none%22%20stroke%3D%22%23B8B8B4%22%20stroke-width%3D%224%22/%3E%3C/svg%3E")}
+.patw-l{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2244%22%20height%3D%2244%22%3E%3Cpath%20d%3D%22M10%2026%20V10%20H26%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%224%22/%3E%3Cpath%20d%3D%22M34%2018%20V34%20H18%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%224%22/%3E%3C/svg%3E")}
+.patg-l{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2244%22%20height%3D%2244%22%3E%3Cpath%20d%3D%22M10%2026%20V10%20H26%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF80%22%20stroke-width%3D%224%22/%3E%3Cpath%20d%3D%22M34%2018%20V34%20H18%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF80%22%20stroke-width%3D%224%22/%3E%3C/svg%3E")}
+.pat-f{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2236%22%20height%3D%2236%22%3E%3Cpath%20d%3D%22M0%200.75%20H36%20M0.75%200%20V36%22%20stroke%3D%22%23B8B8B4%22%20stroke-width%3D%221.5%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%220%22%20r%3D%223.5%22%20fill%3D%22%23B8B8B4%22/%3E%3Ccircle%20cx%3D%2236%22%20cy%3D%220%22%20r%3D%223.5%22%20fill%3D%22%23B8B8B4%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%2236%22%20r%3D%223.5%22%20fill%3D%22%23B8B8B4%22/%3E%3Ccircle%20cx%3D%2236%22%20cy%3D%2236%22%20r%3D%223.5%22%20fill%3D%22%23B8B8B4%22/%3E%3C/svg%3E")}
+.patw-f{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2236%22%20height%3D%2236%22%3E%3Cpath%20d%3D%22M0%200.75%20H36%20M0.75%200%20V36%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221.5%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%220%22%20r%3D%223.5%22%20fill%3D%22%23FFFFFF%22/%3E%3Ccircle%20cx%3D%2236%22%20cy%3D%220%22%20r%3D%223.5%22%20fill%3D%22%23FFFFFF%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%2236%22%20r%3D%223.5%22%20fill%3D%22%23FFFFFF%22/%3E%3Ccircle%20cx%3D%2236%22%20cy%3D%2236%22%20r%3D%223.5%22%20fill%3D%22%23FFFFFF%22/%3E%3C/svg%3E")}
+.patg-f{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2236%22%20height%3D%2236%22%3E%3Cpath%20d%3D%22M0%200.75%20H36%20M0.75%200%20V36%22%20stroke%3D%22%23FFFFFF80%22%20stroke-width%3D%221.5%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%220%22%20r%3D%223.5%22%20fill%3D%22%23FFFFFF80%22/%3E%3Ccircle%20cx%3D%2236%22%20cy%3D%220%22%20r%3D%223.5%22%20fill%3D%22%23FFFFFF80%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%2236%22%20r%3D%223.5%22%20fill%3D%22%23FFFFFF80%22/%3E%3Ccircle%20cx%3D%2236%22%20cy%3D%2236%22%20r%3D%223.5%22%20fill%3D%22%23FFFFFF80%22/%3E%3C/svg%3E")}
+.meter{flex:none;border-radius:20px;border:2px solid var(--line);border-bottom-width:4px;padding:12px 14px;display:flex;gap:12px;align-items:center}
+.meter .lf{width:66px;flex:none}.meter .mbody{flex:1;display:grid;gap:6px}
+.segs{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}.segs i{height:14px;border-radius:7px;background:#ECE8F1;transition:background .5s}
+.segs i.on:nth-child(4n+1){background:var(--cw)}.segs i.on:nth-child(4n+2){background:var(--co)}.segs i.on:nth-child(4n+3){background:#fff;box-shadow:inset 0 0 0 2px var(--cl2)}.segs i.on:nth-child(4n){background:var(--cf)}
+.cname{font:800 13px Lexend,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--co)}
+.special{flex:none;border-radius:20px;padding:16px;display:grid;gap:8px;background:#fff;border:2px solid var(--line);border-bottom-width:4px;position:relative;overflow:hidden}
+.special::before{content:"";position:absolute;inset:0 0 auto 0;height:8px;background:linear-gradient(90deg,var(--cw) 0 25%,var(--co) 0 50%,#fff 0 75%,var(--cf) 0)}
+.special .tag2{justify-self:start;background:var(--p2);color:#55407A;font:700 12px Lexend,sans-serif;border-radius:10px;padding:3px 10px;margin-top:4px}
+.idbadge{width:64px;height:64px;border-radius:50%;background:conic-gradient(var(--cw) 0 25%,var(--co) 0 50%,#fff 0 75%,var(--cf) 0);display:grid;place-items:center;box-shadow:0 0 0 2px var(--cl2);flex:none}
+.idbadge b{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;font:800 13px Lexend,sans-serif;color:#55407A}
+
+/* W.O.L.F. colour system: W red, O purple, L white, F grey */
+.wolf div:nth-child(1).done{background:var(--cw);border-color:var(--cw2);color:#fff}
+.wolf div:nth-child(2).done{background:var(--co);border-color:var(--co2);color:#fff}
+.wolf div:nth-child(3).done{background:var(--cl);border-color:var(--co);border-width:2px;color:var(--co)}.wolf div:nth-child(3).done small{color:var(--soft)}
+.wolf div:nth-child(4).done{background:var(--cf);border-color:var(--cf2);color:var(--ink)}.wolf div:nth-child(4).done small{color:#3D3D3D}
+.wolf div:nth-child(1) b{color:var(--cw)}.wolf div:nth-child(2) b{color:var(--co)}.wolf div:nth-child(4) b{color:#6b6b68}
+.wolf div.done b{color:inherit}
+.wolf div:nth-child(1){border-bottom:5px solid var(--cw)}.wolf div:nth-child(2){border-bottom:5px solid var(--co)}.wolf div:nth-child(3){border-bottom:5px solid var(--cl2)}.wolf div:nth-child(4){border-bottom:5px solid var(--cf)}
+.wolf div:nth-child(3) b{color:var(--co)}
+.node[data-k] .c{opacity:.5}
+.node[data-k].done .c,.node[data-k].next .c{opacity:1}
+.node[data-k="w"] .c{background-color:var(--cw);color:#fff;box-shadow:0 7px 0 var(--cw2)}
+.node[data-k="o"] .c{background-color:var(--co);color:#fff;box-shadow:0 7px 0 var(--co2)}
+.node[data-k="l"] .c{background-color:var(--cl);color:var(--co);box-shadow:0 7px 0 var(--cl2);border:3px solid var(--cl2)}
+.node[data-k="f"] .c{background-color:var(--cf);color:#3D3D3D;box-shadow:0 7px 0 var(--cf2)}
+.node[data-k="00"] .c{background-color:var(--co);color:#fff;box-shadow:0 7px 0 var(--co2)}
+.node.next .c{outline:5px solid var(--p2);outline-offset:4px}
+.node .start{color:var(--co)}
+.band{background-color:#fff!important}
+.badge.k-w,.badge.k-w .bi{background-color:var(--cw)}.badge.k-o,.badge.k-o .bi{background-color:var(--co)}
+.badge.k-l,.badge.k-l .bi{background-color:#fff;color:var(--co)}.badge.k-l{box-shadow:0 0 0 8px var(--p2),0 0 0 11px var(--cl2)}.badge.k-l .bi{box-shadow:0 0 0 4px var(--cl2)}
+.badge.k-f,.badge.k-f .bi{background-color:var(--cf);color:#3D3D3D}
+.badge.k-w{box-shadow:0 0 0 8px var(--p2),0 0 0 11px var(--cw)}.badge.k-o{box-shadow:0 0 0 8px var(--p2),0 0 0 11px var(--co)}.badge.k-f{box-shadow:0 0 0 8px var(--p2),0 0 0 11px var(--cf2)}
+.band .letter.k-w{color:var(--cw)}.band .letter.k-o{color:var(--co)}.band .letter.k-l{color:var(--co)}.band .letter.k-f{color:#6b6b68}
+.hold.done svg{display:none}
+.hold.done{background:conic-gradient(var(--cw) 0 25%,var(--co) 0 50%,#fff 0 75%,var(--cf) 0);box-shadow:0 0 0 3px var(--cl2)}
+.hold.done span{background:#fff;border-radius:50%;width:150px;height:150px;display:grid;place-items:center;margin:0;padding:0;color:var(--co)}
+.wolfbar{display:grid;grid-template-columns:repeat(4,1fr);height:8px;border-radius:6px;overflow:hidden}.wolfbar i:nth-child(1){background:var(--cw)}.wolfbar i:nth-child(2){background:var(--co)}.wolfbar i:nth-child(3){background:#fff;box-shadow:inset 0 0 0 2px var(--cl2)}.wolfbar i:nth-child(4){background:var(--cf)}
+.confetti i:nth-child(4n+1){background:var(--cw)}.confetti i:nth-child(4n+2){background:var(--co)}.confetti i:nth-child(4n+3){background:#fff;box-shadow:0 0 0 1.5px var(--cl2)}.confetti i:nth-child(4n){background:var(--cf)}
+.fbar.partly .btn{background:var(--cf);color:var(--ink);box-shadow:0 4px 0 var(--cf2)}
+.fbar.closed .btn{background:var(--cw);box-shadow:0 4px 0 var(--cw2)}
+.chal{box-shadow:6px 6px 0 var(--co)!important;border-color:var(--co)}
+.ppl .lead span{background:var(--co)}
+
+.band{height:196px;border-radius:24px;background-color:var(--p2);background-size:auto;display:flex;align-items:flex-end;justify-content:center;position:relative;overflow:hidden}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,var(--card));pointer-events:none}
+.band .moon{width:156px;position:relative;z-index:1;margin-bottom:12px;box-shadow:0 0 0 6px var(--card)}
+.band .moon>.lf{width:68%;margin-bottom:-21%}
+.moon.sm>.lf,.moon.sm>img{width:68%;margin-bottom:-21%}
+.band .letter{position:absolute;left:14px;top:14px;font:800 34px Lexend,sans-serif;color:var(--p);z-index:2;line-height:1;background:var(--card);border-radius:14px;padding:6px 12px;border:2px solid var(--line);border-bottom-width:4px}
+.node.done .c{background-size:28px}
+.badge.pat{background-size:30px}.badge .bi{width:74px;height:74px;border-radius:50%;background:var(--p);display:grid;place-items:center;box-shadow:0 0 0 4px #fff}
+.tile.wide{grid-column:1/-1;background-color:var(--p);color:#fff;border-color:#5A4386;background-size:44px}
+.tile.wide small{color:#fff}
+.gcard{border-radius:24px;overflow:hidden;border:2px solid var(--line);border-bottom-width:5px}
+.gtop{background-color:var(--p);height:186px;display:flex;justify-content:center;align-items:flex-end;background-size:56px}
+.gl{width:94px;margin-bottom:-6px}.gbody{padding:16px;display:grid;gap:8px}.gbody>b{font-size:1.2em;line-height:1.3}
+.gq{font-style:italic;border-left:3px solid var(--p);padding-left:10px}
+.wolf.mini div{padding:4px}.wolf.mini b{font-size:15px}
+.confetti{position:relative;height:0}.confetti i{position:absolute;top:-10px;width:8px;height:14px;background:var(--p);border-radius:2px;animation:fall 1.6s ease-in both}.confetti i.d{background:var(--hl);width:10px;height:10px;border-radius:50%}
+@keyframes fall{from{transform:translateY(-20px) rotate(0);opacity:1}to{transform:translateY(260px) rotate(320deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.confetti{display:none}}
+
+/* ===== LUPA V2 STYLE (5 Dec 2026): family type, W.O.L.F. path, pattern panels, no Wolf Red ===== */
+@font-face{font-family:Lexend;font-weight:400;font-display:swap;src:url(lx400.woff2) format("woff2")}
+@font-face{font-family:Lexend;font-weight:500 600;font-display:swap;src:url(lx500.woff2) format("woff2")}
+@font-face{font-family:Lexend;font-weight:700 800;font-display:swap;src:url(lx700.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:800;font-display:swap;src:url(bc800.woff2) format("woff2")}
+:root{--dsp:"Helvetica Neue Condensed Bold","HelveticaNeue-CondensedBold","Barlow Condensed","Arial Narrow",sans-serif}
+h1,h2{font-family:var(--dsp);font-weight:800;text-transform:uppercase;letter-spacing:0;line-height:.95}
+h1{font-size:clamp(44px,12vw,58px)}h2{font-size:34px}
+h2.sb{font-size:26px;line-height:1}
+.tt2{color:var(--p)}
+.wpath{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:0 4px;text-align:center}
+.wpath b{display:block;height:8px;border-radius:4px;background:#E6DDF2;overflow:hidden}.wpath b i{display:block;height:100%;background:var(--p);transition:width .4s}
+.wpath span{display:block;font:800 13px/1.2 var(--dsp);color:#5B5266;margin-top:2px}.wpath .on span,.wpath .now span{color:#0D0D0D}
+.wpath .now b i{background:#55407A}
+@media(prefers-reduced-motion:reduce){.wpath b i{transition:none}}
+.wpanel{display:block;margin:-8px -24px 0;padding:0;border:0;background:#fff;cursor:pointer;position:relative;flex:none}
+.wpanel video{display:block;width:100%;aspect-ratio:880/920;object-fit:cover}
+.wkick{position:absolute;left:24px;top:18px;color:#fff;font:700 12px Lexend,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.moon.sm{width:100%;height:230px;aspect-ratio:auto;border-radius:28px;background:var(--p) repeating-radial-gradient(circle at 50% 58%,rgba(255,255,255,.16) 0 6px,transparent 6px 20px)}
+.moon.sm>.lf,.moon.sm>img{width:50%;margin-bottom:-22%;filter:none}
+.band{height:240px;background-color:var(--p)!important;border-radius:28px;background-size:auto}
+.band::after{display:none}
+.band .moon{background:none;box-shadow:none;width:230px;margin-bottom:0;aspect-ratio:1;overflow:hidden}
+.band .moon>.lf{width:78%;margin-bottom:-34%}
+.band .letter{background:none!important;border:0!important;color:#fff!important;font:800 72px/1 var(--dsp)!important;padding:0!important;left:18px;top:12px}
+.badge{border-radius:30px!important;box-shadow:none!important}
+.badge .bi{border-radius:50%}
+.ico{width:1em;height:1em;vertical-align:-.14em;flex:none}
+.quote{border-left-color:var(--p)}
+.pledge{font-family:var(--dsp);font-weight:800;text-transform:uppercase;font-size:2.2em;line-height:.95}
+.pledge em{color:var(--p)}
+/* Fit every step screen without scrolling (the den is a feed and may scroll) */
+.wpanel video{width:auto;max-width:100%;height:min(calc(100vw*920/880),50dvh);margin:0 auto}
+h1{font-size:clamp(38px,min(12vw,7dvh),58px)}
+@media (max-height:760px){
+  .screen{gap:12px}
+  .opt{min-height:48px;padding:8px 12px}.opt small{font-size:12.5px;line-height:1.3}
+  .opts{gap:8px}
+  .hold{width:168px;height:168px}
+  .moon.sm{height:190px}
+  h2{font-size:30px}h2.sb{font-size:22px}
+  .say .lf{width:64px}
+}
+
+@media (max-height:700px){
+  .wpanel video{height:37dvh}
+  .opt{min-height:44px;padding:6px 12px}.opt small{display:none}
+  .note{font-size:12.5px}
+}
+.screen>.wpanel+h1{margin-top:-6px}
+
+</style>
+</head>
+<body>
+<main class="app" id="app" aria-live="polite">
+  <div class="top"><button class="back" id="back" aria-label="Back">←</button><div class="dots" id="dots" aria-hidden="true"></div><span class="tag" id="tag">Test version</span><button class="mbtn2" id="menu" aria-haspopup="dialog" aria-label="Menu" style="display:none">☰ Menu</button></div>
+  <section class="screen" id="screen" tabindex="0" aria-label="Current screen"></section>
+  <div class="foot" id="foot"></div>
+</main>
+<script src="lupa-runtime.js"></script>
+<script>
+{
+const S={ch:{},step:0,story:0,name:'',role:'',interests:[],prefs:[],pledged:false,chat:[],rate:{},comment:'',saved:false};
+const $=s=>document.getElementById(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let sample=null,tts=null,db=null,user=null;
+
+const ROLES=[['family','Family member','Parent, sibling, grandparent'],['pod','Person of determination','I want to take part and be included'],['volunteer','Volunteer / Includer','I want to help, run, push or guide'],['teacher','Teacher or school','I work with young people'],['company','Company or sponsor','My team wants to support inclusion']];
+const INTERESTS=['Running','Cycling','Swimming','Walks','Music and DJ','Art','Storytelling','Volunteering','Triathlon','Community events'];
+const PREFS=[['easy','Easy-read','Short sentences, simple words'],['big','Bigger text','Larger letters on every screen'],['audio','Read it to me','Lupa can read messages aloud'],['arabic','Arabic','Coming soon in the full app'],['sign','Sign language video','Coming soon in the full app']];
+const STORY=["Hi, I'm Lupa. Every wolf needs a pack, and every pack is stronger when nobody is left out.","Team AngelWolf started with one family who wanted everyone to take part: in races, walks, schools and everyday life.","Join the WolfPack, wherever you are. Learn how to include others, take small weekly challenges, and meet people who live it."];
+const MISSIONS={family:['Make the call, together','A 3-minute moment about belonging. Try it with your family at home.'],pod:['Make the call','Three minutes, your way: bigger text, easy-read or read aloud.'],volunteer:['Make the call','Step into a real moment, make a choice and see what changes. 3 minutes.'],teacher:['Try the class taster','Do Module 00 yourself in 3 minutes, then share it with your class.'],company:['Try what your team would do','3 minutes. Then see how it works for a whole team.']};
+const STEPS=['welcome','story','name','role','interests','prefs','pledge','den','ask','feedback','demo','mod','gift'];
+
+
+const RX={open:['happy',"Yes! That's an Includer move."],partly:['curious','Hmm, close. What would make it work for them?'],closed:['neutral',"Let's think again. Who's still on the outside?"]};
+const MOODS={neutral:'calm',happy:'happy',curious:'curious',cheerful:'cheerful'};
+let LUID=0;
+function lupa(mood,head){
+  const H=head?372:750,dx=head?-20:0,u='g'+(++LUID);
+  const P=[153+dx,205],W=[290+dx,205];
+  const glow=(c,o)=>`<circle cx="${c[0]}" cy="${c[1]}" r="${head?56:74}" fill="url(#${u}${o})"/>`;
+  const defs=`<defs><radialGradient id="${u}p"><stop offset="0" stop-color="#E4D2FF" stop-opacity=".95"/><stop offset=".45" stop-color="#B98CFF" stop-opacity=".85"/><stop offset="1" stop-color="#9B7EC7" stop-opacity="0"/></radialGradient><radialGradient id="${u}r"><stop offset="0" stop-color="#FFB3A8" stop-opacity=".95"/><stop offset=".45" stop-color="#FF3B2F" stop-opacity=".85"/><stop offset="1" stop-color="#E10600" stop-opacity="0"/></radialGradient></defs>`;
+  let o='';
+  if(mood==='happy')o=`<g class="glow">${glow(P,'p')}${glow(W,'r')}</g>`;
+  if(mood==='curious')o=`<ellipse cx="${W[0]}" cy="${W[1]}" rx="36" ry="40" fill="#121216"/><g class="glow">${glow(W,'r')}</g><text x="${W[0]}" y="${W[1]+26}" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="800" font-size="78" fill="#FF2A1A">?</text>`;
+  if(mood==='cheerful')o=`<ellipse cx="${P[0]}" cy="${P[1]}" rx="40" ry="40" fill="#121216"/><ellipse cx="${W[0]}" cy="${W[1]}" rx="38" ry="40" fill="#121216"/><g class="glow">${glow(P,'p')}${glow(W,'r')}</g><path d="M${P[0]-28} ${P[1]+12} Q${P[0]} ${P[1]-26} ${P[0]+28} ${P[1]+12}" stroke="#D9C2FF" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M${W[0]-28} ${W[1]+12} Q${W[0]} ${W[1]-26} ${W[0]+28} ${W[1]+12}" stroke="#FF3B2F" stroke-width="10" fill="none" stroke-linecap="round"/>`;
+  return `<div class="lf" role="img" aria-label="Lupa looks ${MOODS[mood]}"><img src="${head?'lupa-head.png':'lupa.png'}" alt=""><svg viewBox="0 0 ${head?392:432} ${H}" preserveAspectRatio="xMidYMin meet" aria-hidden="true">${defs}${o}</svg></div>`;
+}
+function react(mood,text){return `<div class="react pop">${lupa(mood,true)}<div class="bubble">${esc(text)}</div></div>`}
+
+
+function openMenu(){
+  const app=$('app');const old=document.querySelector('.sheet');if(old)old.remove();
+  const done=MS.filter(x=>x.done).length;
+  const sh=document.createElement('div');sh.className='sheet';sh.setAttribute('role','dialog');sh.setAttribute('aria-modal','true');sh.setAttribute('aria-label','Menu');
+  sh.innerHTML=`<div><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px">Menu</b><button class="mbtn2" id="mx" aria-label="Close menu">✕ Close</button></div>
+  <button class="mi" data-go="den"><span>🐺 Lupa's den</span><small>Home</small></button>
+  <h3>Workshop</h3>
+  <button class="mi" data-go="m00"><span>Module 00 · Make the call</span><small>${D.explored.length?D.explored.length+' of 3':'Free'}</small></button>
+  ${MODS.map((m,i)=>`<button class="mi" data-go="mod${i}"><span>Module 0${m.n} · ${m.letter} · ${m.name}</span><small>${MS[i].done?'Done ✓':'🔒'}</small></button>`).join('')}
+  <button class="mi" data-go="offer"><span>Workshop options</span><small>${done}/4 badges</small></button>
+  <h3>Lupa</h3>
+  <button class="mi" data-go="gift"><span>🎁 Gift a seat</span><small>Give</small></button>
+  <button class="mi" data-go="ask"><span>Ask Lupa</span><small>Chat</small></button>
+  <button class="mi" data-go="mem"><span>What Lupa remembers</span><small>Your notes</small></button>
+  <button class="mi" data-go="fb"><span>Give feedback</span><small>2 min</small></button>
+  <h3>How you like it</h3>
+  ${[['big','Bigger text'],['easy','Easy-read'],['audio','Read it to me']].map(([k,l])=>`<button class="mi" role="switch" aria-checked="${hasPref(k)}" data-pref="${k}"><span>${l}</span><small>${hasPref(k)?'On':'Off'}</small></button>`).join('')}
+  
+  <button class="mi" data-go="restart"><span>Start again</span><small>From the welcome</small></button></div>`;
+  app.appendChild(sh);
+  const close=()=>{sh.remove();$('menu').focus()};
+  sh.onclick=e=>{if(e.target===sh)close()};
+  sh.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  $('mx').onclick=close;$('mx').focus();
+  sh.querySelectorAll('[data-hl]').forEach(b=>b.onclick=()=>{S.hl=b.dataset.hl;document.documentElement.classList.toggle('hl-red',S.hl==='red');openMenu();render()});
+  sh.querySelectorAll('[data-pref]').forEach(b=>b.onclick=()=>{const k=b.dataset.pref;S.prefs=hasPref(k)?S.prefs.filter(x=>x!==k):[...S.prefs,k];applyPrefs();openMenu();render()});
+  sh.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const g=b.dataset.go;sh.remove();
+    if(g==='den')go(7);else if(g==='mem'){memLoad().then(renderMemory)}else if(g==='ask')go(8);else if(g==='fb')go(9);
+    else if(g==='m00'){D.step=D.explored.length?1:0;go(10)}
+    else if(g==='offer'){D.step=7;D.sent=false;go(10)}
+    else if(g==='gift'){G.step=0;go(12)}else if(g==='restart'){S.step=0;S.story=0;go(0)}
+    else if(g.startsWith('mod')){WK.cur=+g.slice(3);const N=MS[WK.cur];if(N.step===8||N.step<1)N.step=WK.unlocked?1:0;N.card=0;go(11)}});
+}
+
+function fbar(tone,text){const ft=$('foot');ft.classList.add('fbar',tone);ft.insertAdjacentHTML('afterbegin',`<div class="fbt" role="status"><b>${{open:'✓ ',partly:'~ ',closed:'✕ '}[tone]}${TONE[tone]}</b><span>${esc(text)}</span></div>`)}
+function go(n){S.step=Math.max(0,Math.min(STEPS.length-1,n));render();$('screen').scrollTop=0}
+function hasPref(p){return S.prefs.includes(p)}
+function applyPrefs(){document.body.classList.toggle('big',hasPref('big'));document.body.classList.toggle('easy',hasPref('easy'))}
+function say(t){if(!tts||!hasPref('audio'))return;tts.speak(t,{voice:'rounded',language:'en'}).catch(()=>{})}
+
+function render(){
+  applyPrefs();
+  const k=STEPS[S.step];$('back').style.visibility=S.step?'visible':'hidden';const inApp=S.pledged&&S.step>=7;$('menu').style.display=inApp?'flex':'none';$('tag').style.display=inApp?'none':'';
+  {const done=MS.filter(x=>x.done).length;let f=null;if(k==='mod')f=MS[WK.cur].step/8;else if(k==='demo')f=D.step/7;else if(k==='gift')f=G.step/4;else if(S.step<7)f=(S.step+(k==='story'?S.story/3:0))/6;$('dots').innerHTML=f===null?`<span class="stat">${done}/4 badges</span>`:`<div class="wpath" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(f*100)}">${'WOLF'.split('').map((l,i)=>{const p=Math.max(0,Math.min(1,f*4-i));return `<div class="${p>=1?'on':p>0?'now':''}"><b><i style="width:${Math.round(p*100)}%"></i></b><span>${l}</span></div>`}).join('')}</div>`;}
+  const sc=$('screen'),ft=$('foot');ft.style.display='flex';ft.className='foot';
+  if(k==='welcome'){
+    sc.innerHTML=`<button type="button" class="wpanel pop" id="wave" aria-label="Lupa, a small black wolf in a purple hoodie, waves hello. Tap to wave again"><video src="lupa-panel.mp4" poster="lupa-panel.jpg" muted playsinline preload="auto" aria-hidden="true"></video></button><h1>Every wolf needs a pack.</h1><p class="soft">Meet Lupa, Team AngelWolf's guide to being an Includer. It takes about two minutes.</p><p class="note">This is a test for adult testers. Please don't enter anything private.</p>`;
+    {const v=sc.querySelector('#wave video'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;const play=()=>{v.currentTime=0;v.play().catch(()=>{})};if(!still)setTimeout(play,400);$('wave').onclick=play;}
+    ft.innerHTML=`<button class="btn" id="go">Meet Lupa</button>`;$('go').onclick=()=>go(1);
+  }
+  if(k==='story'){
+    sc.innerHTML=`<div class="moon sm"><img src="lupa.png" alt=""></div><div class="bubble" id="bub">${esc(STORY[S.story])}</div>${hasPref('audio')&&tts?'<button class="speak" id="rd">▶ Read to me</button>':''}`;
+    ft.innerHTML=`<button class="btn" id="go">${S.story<2?'Next':'Join the pack'}</button>`;
+    $('go').onclick=()=>{if(S.story<2){S.story++;render()}else go(2)};
+    if($('rd'))$('rd').onclick=()=>say(STORY[S.story]);
+  }
+  if(k==='name'){
+    sc.innerHTML=`<div class="say pop">${lupa('happy',true)}<h2 class="sb">What should I call you?</h2></div><label class="f" for="nm">First name or nickname<input type="text" id="nm" autocomplete="given-name" maxlength="30" value="${esc(S.name)}"></label><p class="note">Only your first name. You can skip this.</p>`;
+    ft.innerHTML=`<button class="btn" id="go">Continue</button>`;
+    $('go').onclick=()=>{S.name=$('nm').value.trim();go(3)};
+  }
+  if(k==='role'){
+    sc.innerHTML=`<div class="say pop">${lupa('neutral',true)}<h2 class="sb">Who's joining the pack?</h2></div><div class="opts">${ROLES.map(([v,t,s])=>`<label class="opt ${S.role===v?'sel':''}"><input type="radio" name="role" value="${v}" ${S.role===v?'checked':''}><span><b>${t}</b><small class="hide-easy">${s}</small></span></label>`).join('')}</div><p class="note">Under 18? In the full app a parent or guardian joins first. This test is for adults only.</p>`;
+    ft.innerHTML=`<button class="btn" id="go" ${S.role?'':'disabled'}>Continue</button>`;
+    sc.querySelectorAll('input[name=role]').forEach(r=>r.onchange=()=>{S.role=r.value;render()});
+    $('go').onclick=()=>go(4);
+  }
+  if(k==='interests'){
+    sc.innerHTML=`<div class="say pop">${lupa('happy',true)}<h2 class="sb">What do you love doing?</h2></div><p class="soft">Pick as many as you like. Lupa will suggest things you'll enjoy.</p><div class="chips">${INTERESTS.map(t=>`<button class="chip" aria-pressed="${S.interests.includes(t)}">${t}</button>`).join('')}</div>`;
+    ft.innerHTML=`<button class="btn" id="go">Continue</button>`;
+    sc.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const t=b.textContent;S.interests=S.interests.includes(t)?S.interests.filter(x=>x!==t):[...S.interests,t];b.setAttribute('aria-pressed',S.interests.includes(t))});
+    $('go').onclick=()=>go(5);
+  }
+  if(k==='prefs'){
+    sc.innerHTML=`<div class="say pop">${lupa('curious',true)}<h2 class="sb">How do you like information?</h2></div><p class="soft">Changes apply straight away.</p><div class="opts">${PREFS.map(([v,t,s])=>`<label class="opt ${hasPref(v)?'sel':''}"><input type="checkbox" value="${v}" ${hasPref(v)?'checked':''} ${['arabic','sign'].includes(v)?'disabled':''}><span><b>${t}</b><small>${s}</small></span></label>`).join('')}</div>${tts?'':'<p class="note">Read-aloud is not available in this browser, so the text stays on screen.</p>'}`;
+    ft.innerHTML=`<button class="btn" id="go">Continue</button>`;
+    sc.querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=()=>{S.prefs=c.checked?[...S.prefs,c.value]:S.prefs.filter(x=>x!==c.value);render()});
+    $('go').onclick=()=>go(6);
+  }
+  if(k==='pledge'){
+    sc.innerHTML=`<div class="say pop">${lupa(S.pledged?'cheerful':'happy',true)}<h2 class="sb">${S.name?esc(S.name)+', one':'One'} last thing!</h2></div><p class="soft">Every member of the pack makes the same promise.</p><div class="wolfbar" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p class="pledge">Be An Includer.<br><em>Leave Nobody Out.</em></p><button class="hold ${S.pledged?'done':''}" id="hold" aria-label="Press and hold for two seconds to take the Includer pledge"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="none" stroke="var(--p)" stroke-width="10"/><circle id="ring" cx="100" cy="100" r="92" fill="none" stroke="currentColor" style="color:var(--co2)" stroke-width="14" stroke-linecap="round" stroke-dasharray="578" stroke-dashoffset="578"/></svg><span id="hl">${S.pledged?'Pledged ✓':'Press and hold'}</span></button><p class="soft" style="text-align:center;font-size:14px">Or press Enter or Space on a keyboard.</p>`;
+    ft.innerHTML=`<button class="btn" id="go" ${S.pledged?'':'disabled'}>Enter Lupa's den</button>`;
+    const h=$('hold'),ring=$('ring');let t0=0,raf=0;
+    const done=()=>{S.pledged=true;render();say('Welcome to the pack!')};
+    const tick=()=>{const p=Math.min(1,(performance.now()-t0)/2000);ring.style.strokeDashoffset=578*(1-p);if(p>=1)done();else raf=requestAnimationFrame(tick)};
+    const start=e=>{if(S.pledged)return;e.preventDefault();t0=performance.now();raf=requestAnimationFrame(tick)};
+    const stop=()=>{cancelAnimationFrame(raf);if(!S.pledged)ring.style.strokeDashoffset=578};
+    h.addEventListener('pointerdown',start);['pointerup','pointerleave','pointercancel'].forEach(ev=>h.addEventListener(ev,stop));
+    h.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!S.pledged){e.preventDefault();done()}});
+    $('go').onclick=()=>go(7);if(S.pledged&&document.activeElement===document.body)$('go').focus();
+  }
+  if(k==='den'){
+    const m=MISSIONS[S.role]||MISSIONS.volunteer;
+    sc.innerHTML=`<div style="display:flex;gap:14px;align-items:center"><div class="react" style="flex:none" aria-hidden="true">${lupa('happy',true)}</div><h2>Welcome to the pack${S.name?', '+esc(S.name):''}!</h2></div><p class="bubble" id="lupaSays" hidden aria-live="polite"></p>
+    ${(()=>{const nx=MS.findIndex(x=>!x.done);if(!D.done)return `<button class="mission" id="t-mis" style="border:0;text-align:left;font:inherit;cursor:pointer"><small>Your first mission · Online · 3 minutes</small><b style="font-size:1.15em">${m[0]}</b><span>${m[1]}</span><span style="font-weight:800">Start →</span></button>`;if(nx<0)return `<div class="mission"><small>Journey complete</small><b style="font-size:1.15em">W.O.L.F. done! 🐺</b><span>Keep the habit going with the weekly challenges below.</span></div>`;const md=MODS[nx];return `<button class="mission" id="t-mis" data-next="${nx}" style="border:0;text-align:left;font:inherit;cursor:pointer"><small>Your next mission · Online · ${md.mins} minutes</small><b style="font-size:1.15em">${md.letter} · ${md.name}</b><span>${esc(md.blurb)}</span><span style="font-weight:800">Continue →</span></button>`})()}
+    ${D.done?`<details class="install"><summary>📲 Keep Lupa on your phone</summary><p><b>iPhone:</b> open this page in Safari, tap Share, then <i>Add to Home Screen</i>.</p><p><b>Android:</b> open it in Chrome, tap ⋮, then <i>Add to Home screen</i> or <i>Install app</i>.</p><p class="note">No app store needed. Lupa opens like an app.</p></details>`:''}
+    ${(()=>{const tried=Object.values(S.ch).filter(v=>v==='tried').length;const n=Math.min(6,tried);return `<div class="meter" role="img" aria-label="Includer meter: ${n} of 6 challenges tried">${lupa(n>=6?'cheerful':n?'happy':'neutral',true)}<div class="mbody"><b>Fill up Lupa</b><div class="segs" aria-hidden="true">${Array.from({length:6},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</div><small class="soft">${n===0?'Try a WolfPack challenge to light up her meter.':n<6?`${n} of 6 challenges tried. Keep going.`:'Fully lit! You are a true Includer.'}</small></div></div>`})()}
+    ${(()=>{const st=S.ch.braille;return `<div class="special"><span class="tag2">Now until 10 January · World Braille Day is 4 January</span><div style="display:flex;gap:12px;align-items:center"><div class="idbadge" aria-hidden="true"><b>4·1</b></div><div><span class="cname">🏷 Barrier Spotter</span><b style="display:block;line-height:1.3">World Braille Day</b></div></div><p>Pick one place you go: a lift, a sign, a menu or a website. Could someone who is blind use it on their own? Find one barrier and one thing that already works. Tell someone who can change it.</p>${st==='tried'?react('cheerful','You earned the 4·1 badge! Thank you for spotting it.'):st==='notyet'?`<p class="soft">No pressure. It's here until 10 January.</p><button class="btn ghost" data-ch="tried" data-id="braille">I did it</button>`:`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn" data-ch="tried" data-id="braille">I did it ✓</button><button class="btn ghost" data-ch="notyet" data-id="braille">Not yet</button></div>`}</div>`})()}
+    <div class="path" aria-label="Your workshop path">${(()=>{const items=[{id:'t-wk',lab:'00',name:'Make the call',done:D.done},...MODS.map((m,i)=>({mod:i,lab:m.letter,name:m.name,done:MS[i].done}))];const nx=items.findIndex(x=>!x.done);const off=[0,-56,-84,-56,0];return items.map((x,i)=>`<button class="node ${x.done?'done':i===nx?'next':''}" data-k="${x.lab.toLowerCase()}" ${x.id?`id="${x.id}"`:`data-mod="${x.mod}"`} style="transform:translateX(${off[i]}px)" aria-label="${i===0?'Module 00':'Module 0'+i+', '+x.lab}, ${x.name}${x.done?', done':i===nx?', start here':''}${i>0&&!x.done?', full workshop':''}">${i===nx?'<span class="start">START</span>':''}<span class="c ${x.done&&i>0?'patg-'+x.lab.toLowerCase():''}">${x.done?'✓':x.lab}</span><span>${x.name}${i>0&&!x.done?' 🔒':''}</span></button>`).join('')})()}<div class="pathlupa" aria-hidden="true">${lupa(MS.every(x=>x.done)?'cheerful':'happy')}</div></div>
+    
+${(()=>{let ch=null,id=null;for(let i=MS.length-1;i>=0;i--){if(MS[i].done){ch=MODS[i].challenge;id=MODS[i].id;var cn=MODS[i].cname;break}}if(!ch&&D.done&&D.path!==null){ch=PATHS[D.path].challenge;id='m00';var cn=PATHS[D.path].cname}if(!ch)return '';const st=S.ch[id];const tried=Object.values(S.ch).filter(v=>v==='tried').length;return `<div class="chal" style="box-shadow:6px 6px 0 var(--p)"><span class="kicker" style="color:var(--co)">This week's WolfPack challenge</span><span class="cname">🏷 ${esc(cn)}</span><b style="font-size:1.05em">${esc(ch)}</b>${st==='tried'?react('happy',`Nice one! That's ${tried} challenge${tried>1?'s':''} tried. No pressure, just progress.`):st==='notyet'?`<p class="soft">That's fine. It'll be here when you're ready. No streaks to lose.</p><button class="btn ghost" data-ch="tried" data-id="${id}">I tried it</button>`:`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn" data-ch="tried" data-id="${id}">I tried it ✓</button><button class="btn ghost" data-ch="notyet" data-id="${id}">Not yet</button></div>`}</div>`})()}
+    <div class="tiles"><button class="tile wide" id="t-gift"><b>🎁 Gift a seat</b><small>Give the workshop to someone, or pay it forward to a family</small></button><button class="tile" id="t-ask"><b>Ask Lupa</b><small>Questions about including others</small></button><button class="tile" disabled><b>📍 In the UAE?</b><small>Walks of Belonging, races and Race Buddy. Coming soon</small></button><button class="tile" disabled><b>🌍 Live online sessions</b><small>Join from anywhere. Coming soon</small></button><button class="tile" id="t-fb"><b>Give feedback</b><small>Two minutes, helps us build it</small></button></div>
+    <div class="club"><b>Includers Club</b><div class="tier"><span style="color:var(--ink)"><b>Family</b><br><small class="soft">Families and people of determination</small></span><span>Free, always</span></div><div class="tier"><span style="color:var(--ink)"><b>Supporter</b><br><small class="soft">Help fund the pack</small></span><span>Test only</span></div><div class="tier"><span style="color:var(--ink)"><b>Company</b><br><small class="soft">Team workshops, talks and impact reports</small></span><span>Test only</span></div><p class="note">Sample screen. No payment is taken in this test.</p></div>`;
+    ft.style.display='none';
+    proactive();
+    sc.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{S.ch[b.dataset.id]=b.dataset.ch;const y=sc.scrollTop;render();sc.scrollTop=y});if($('t-mis'))$('t-mis').onclick=()=>{const n=$('t-mis').dataset.next;if(n===undefined){D.step=D.explored.length?1:0;go(10)}else{WK.cur=+n;const N=MS[WK.cur];N.step=WK.unlocked?1:0;N.card=0;go(11)}};$('t-ask').onclick=()=>go(8);$('t-gift').onclick=()=>{G.step=0;go(12)};$('t-fb').onclick=()=>go(9);sc.querySelectorAll('[data-mod]').forEach(b=>b.onclick=()=>{WK.cur=+b.dataset.mod;const N=MS[WK.cur];N.step=WK.unlocked?1:0;N.card=0;go(11)});$('t-wk').onclick=()=>{D.step=D.explored.length?1:0;go(10)};
+  }
+  if(k==='ask'){renderAsk()}
+  if(k==='feedback'){renderFeedback()}
+  if(k==='demo'){renderDemo()}
+  if(k==='mod'){renderMod()}
+  if(k==='gift'){renderGift()}
+}
+
+const SYSTEM=`You are Lupa, the friendly guide of Team AngelWolf, a Dubai-based family-founded inclusion organisation whose motto is "Be An Includer. Leave Nobody Out." Tia and her brother Rio, a person of determination, race together; the family has taken part in hundreds of UAE races, walks and community events. TAW runs Walks of Belonging, School Impact Talks, corporate Impact Talks, Voices of Belonging story cafés and accessibility advice. Race Buddy and the Includers Club are being tested.
+Rules: You only help with inclusion, accessibility, taking part in sport and community life, and Team AngelWolf. Be warm, short (under 90 words), practical, using "people of determination" and person-first language. Give 2 to 4 simple ideas. Never give medical, legal or financial advice; suggest a qualified professional. Never ask for personal details. If someone mentions danger, abuse or wanting to harm themselves, say kindly that you are a guide app, encourage them to contact a trusted person, and to call their local emergency number in an emergency (999 in the UAE). If you don't know a TAW fact, say so and suggest www.teamangelwolf.com. Off-topic questions: gently bring it back to inclusion.`;
+const SUGG=['How can I include a classmate who uses a wheelchair?','How do I make an online meeting more inclusive?','How do I talk to my team about inclusion?','What is one thing I can do this week?'];
+
+
+/* ---- Lupa memory (adults, private): short notes in data/users/<id>/, readable only by that person ---- */
+let MEM={notes:[],loaded:false,ref:null},GREET=null,SINCE=0;
+const memData=r=>{if(!r)return null;if(typeof r.data==='function')return r.data();if(r.data!==undefined)return r.data;return r};
+async function memRef(){if(MEM.ref)return MEM.ref;if(!db||!user)return null;try{const id=await user.id();MEM.ref=db.collection('data/users/'+id).doc('lupaMemory');}catch(e){}return MEM.ref}
+async function memLoad(){if(MEM.loaded)return;const ref=await memRef();if(!ref)return;try{const d=memData(await ref.get());if(d&&Array.isArray(d.notes))MEM.notes=d.notes.slice(0,12)}catch(e){}MEM.loaded=true}
+async function memSave(){const ref=await memRef();if(!ref)return;try{await ref.set({notes:MEM.notes.slice(0,12),updated:new Date().toISOString()})}catch(e){}}
+async function memUpdate(){
+  if(!sample||S.chat.length<2)return;await memLoad();
+  const convo=S.chat.slice(-10).map(m=>(m.role==='user'?'Person: ':'Lupa: ')+m.content).join('\n');
+  const prompt=`You keep Lupa's memory notes about one adult using the Team AngelWolf app. Current notes:\n${MEM.notes.map(n=>'- '+n.text).join('\n')||'(none)'}\n\nRecent chat:\n${convo}\n\nReturn ONLY a JSON array of at most 8 short notes (under 15 words each) worth remembering for next time. Keep only: their first name, who they are joining with, what they enjoy, missions or challenges they did or plan, goals they set. NEVER keep health, disability details, religion, money, addresses, other people's private details, or anything sensitive. Keep earlier notes that still apply. Example: ["Name is Nick","Wants to try the Barrier Spotter at the cafe"]`;
+  try{const r=await sample([{role:'user',content:prompt}],{cache:false,modelTier:'quick'});const m=r.text.match(/\[[\s\S]*\]/);if(!m)return;const arr=JSON.parse(m[0]).filter(x=>typeof x==='string').map(x=>x.slice(0,120)).slice(0,8);
+    const old=new Map(MEM.notes.map(n=>[n.text,n]));MEM.notes=arr.map(t=>old.get(t)||{id:Math.random().toString(36).slice(2,9),text:t,at:new Date().toISOString().slice(0,10)});await memSave()}catch(e){}
+}
+function memContext(){return MEM.notes.length?'\nWhat you remember about this person from earlier chats (use naturally, never list it back): '+MEM.notes.map(n=>n.text).join('; ')+'.':''}
+async function proactive(){
+  const box=$('lupaSays');if(!box)return;
+  const nx=MS.findIndex(x=>!x.done);const fallback=nx>=0?`Welcome back${S.name?', '+S.name:''}! Your next stop on the W.O.L.F. path is Module 0${nx}: ${MODS[nx].name||''}.`:`Welcome back${S.name?', '+S.name:''}! Try one of this week's challenges below.`;
+  const show=t=>{box.textContent=t;box.hidden=false};
+  if(GREET){show(GREET);return}
+  await memLoad();
+  if(!MEM.notes.length)return;if(!sample){show(fallback);return}
+  show('…');
+  try{const r=await sample([{role:'user',content:SYSTEM+memContext()+`\n\nThe person just opened Lupa's den. Greet them by name if known in ONE or TWO short warm sentences, picking up something from what you remember (ask how a plan went, or nudge their next mission). Today is ${new Date().toDateString()}; International Day of Persons with Disabilities is 3 December. No emoji.`}],{cache:false,modelTier:'quick'});GREET=r.text.trim().slice(0,280);show(GREET)}catch(e){show(fallback)}
+}
+function renderMemory(){
+  const sc=$('screen'),ft=$('foot');
+  const draw=()=>{sc.innerHTML=`<h2>What Lupa remembers</h2><p class="soft">Lupa keeps a few short notes so she can pick up where you left off. Only you can see them. Not even the Team AngelWolf team can read them.</p>
+  ${MEM.notes.length?`<div class="opts">${MEM.notes.map(n=>`<div class="opt" style="justify-content:space-between"><span>${esc(n.text)}</span><button class="mbtn2" data-del="${esc(n.id)}" aria-label="Forget: ${esc(n.text)}">Forget</button></div>`).join('')}</div>`:'<p class="bubble">Nothing yet. Chat with Lupa and she will remember the important bits.</p>'}
+  <p class="note">Lupa never keeps health details, addresses, money or other private information. This test is for adults only.</p>`;
+  sc.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{MEM.notes=MEM.notes.filter(n=>n.id!==b.dataset.del);GREET=null;await memSave();draw()});};
+  draw();
+  ft.style.display='flex';ft.innerHTML=`${MEM.notes.length?'<button class="btn ghost" id="fa">Forget everything</button>':''}<button class="btn" id="bk">Back to the den</button>`;
+  $('bk').onclick=()=>go(7);
+  if($('fa'))$('fa').onclick=async()=>{if(!confirm('Forget everything Lupa remembers about you?'))return;MEM.notes=[];GREET=null;await memSave();renderMemory()};
+}
+
+function renderAsk(){
+  const sc=$('screen'),ft=$('foot');
+  const easy=hasPref('easy');
+  sc.innerHTML=`<div style="display:flex;gap:12px;align-items:center"><img src="lupa-face.jpg" alt="" style="width:48px;height:48px;border-radius:50%;object-fit:cover"><div style="flex:1"><b>Ask Lupa</b><br><small class="soft">Private chat. Lupa remembers a few notes. Adults only.</small></div><button class="mbtn2" id="memo">What Lupa remembers</button></div>
+  <div class="chat" id="chat"><div class="msg lu">${esc(S.name?`Hi ${S.name}! `:'Hi! ')}Ask me anything about including others, taking part, or Team AngelWolf.</div></div>
+  ${sample?'':'<p class="note">Ask Lupa is resting right now. Please try again soon.</p>'}`;
+  const chat=$('chat');
+  const add=(who,t)=>{const d=document.createElement('div');d.className='msg '+who;d.textContent=t;chat.appendChild(d);return d};
+  S.chat.forEach(m=>add(m.role==='user'?'me':'lu',m.content));
+  ft.style.display='flex';
+  ft.innerHTML=`<div class="sugg">${SUGG.map(s=>`<button class="chip" data-s="${esc(s)}">${esc(s)}</button>`).join('')}</div><form class="askrow" id="af"><input type="text" id="q" placeholder="Type a question" aria-label="Your question" maxlength="400"><button class="btn" id="send">Ask</button></form><button class="btn ghost" id="bk">Back to the den</button>`;
+  $('bk').onclick=()=>{memUpdate();GREET=null;go(7)};$('memo').onclick=async()=>{await memLoad();renderMemory()};memLoad();
+  let busy=false;
+  const ask=async q=>{
+    q=q.trim();if(!q||busy||!sample)return;busy=true;$('send').disabled=true;
+    add('me',q);S.chat.push({role:'user',content:q});
+    const out=add('lu','Thinking…');sc.scrollTop=sc.scrollHeight;
+    const style=easy?' Answer in easy-read: very short sentences, simple everyday words.':'';
+    const msgs=[{role:'user',content:SYSTEM+style+'\n\nThe person is a '+(ROLES.find(r=>r[0]===S.role)||['','member'])[1]+(S.interests.length?' who enjoys '+S.interests.join(', '):'')+'.'+memContext()+' Reply as Lupa.'},{role:'assistant',content:'Understood. I am Lupa.'},...S.chat.slice(-8)];
+    try{
+      const r=await sample(msgs,{cache:false,modelTier:'quick',onText:({text})=>{out.textContent=text;sc.scrollTop=sc.scrollHeight}});
+      out.textContent=r.text;S.chat.push({role:'assistant',content:r.text});if(++SINCE>=3){SINCE=0;memUpdate()}
+      if(hasPref('audio')&&tts){const b=document.createElement('button');b.className='speak';b.textContent='▶ Read to me';b.onclick=()=>say(r.text);out.after(b)}
+    }catch(e){out.textContent=e&&e.code==='rate_limited'?'Lupa needs a short rest. Try again in a minute.':(e&&e.code==='not_granted'?'Ask Lupa was not allowed in this view.':'Sorry, Lupa could not answer just now.');S.chat.pop()}
+    busy=false;$('send').disabled=false;$('q').value='';$('q').focus();
+  };
+  $('af').onsubmit=e=>{e.preventDefault();ask($('q').value)};
+  ft.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>ask(b.dataset.s));
+}
+
+const QS=[['meet','Did meeting Lupa feel right for TAW?'],['steps','Were the steps easy to follow?'],['ask','Would you use Ask Lupa again?'],['wk','Did the workshop moment make you want more?']];
+function renderFeedback(){
+  const sc=$('screen'),ft=$('foot');ft.style.display='flex';
+  if(S.saved){sc.innerHTML=`<div class="moon sm"><img src="lupa.png" alt=""></div><h2>Thank you! 🐺</h2><p class="soft">Your feedback went straight to the Team AngelWolf family.</p>`;ft.innerHTML=`<button class="btn ghost" id="bk">Back to the den</button>`;$('bk').onclick=()=>go(7);return}
+  sc.innerHTML=`<h2>How did it feel?</h2><p class="soft">1 = not at all, 5 = loved it.</p>${QS.map(([k,q])=>`<div style="display:grid;gap:8px"><b>${q}</b><div class="stars" role="group" aria-label="${q}">${[1,2,3,4,5].map(n=>`<button data-k="${k}" data-n="${n}" aria-pressed="${S.rate[k]===n}">${n}</button>`).join('')}</div></div>`).join('')}<label class="f" for="cm">What would make Lupa better?<textarea id="cm" rows="4" maxlength="1000">${esc(S.comment)}</textarea></label>${db?'':'<p class="note">Saving needs you to be signed in on claude.ai with access to this test.</p>'}<p class="note">We save your role, choices, ratings and comment. Not your chat with Lupa.</p>`;
+  ft.innerHTML=`<button class="btn" id="sv" ${db?'':'disabled'}>Send feedback</button><button class="btn ghost" id="bk">Back to the den</button>`;
+  sc.querySelectorAll('.stars button').forEach(b=>b.onclick=()=>{S.comment=$('cm').value;S.rate[b.dataset.k]=+b.dataset.n;renderFeedback()});
+  $('bk').onclick=()=>{S.comment=$('cm').value;go(7)};
+  $('sv').onclick=async()=>{
+    S.comment=$('cm').value.trim();$('sv').disabled=true;$('sv').textContent='Sending…';
+    try{const id=await user.id();await db.doc('feedback/'+id).set({name:S.name.slice(0,30),role:S.role,interests:S.interests,prefs:S.prefs,pledged:S.pledged,ratings:S.rate,comment:S.comment.slice(0,1000),asked:S.chat.filter(m=>m.role==='user').length,workshopPaths:D.explored.map(i=>PATHS[i].id),modules:Object.fromEntries(MODS.map((m,i)=>[m.id,MS[i].done?'done':(MS[i].step>1?'started':'no')])),gate:S.gate||'',colourTest:S.hl||'black',challengesTried:Object.values(S.ch).filter(v=>v==='tried').length,at:new Date().toISOString()});S.saved=true;renderFeedback()}
+    catch(e){$('sv').disabled=false;$('sv').textContent='Try again';}
+  };
+}
+
+const D={step:0,path:null,scene:null,gameDone:false,explored:[],reflection:'',sort:{},msel:null,matched:[],mmiss:false,seq:null,checked:null,tier:'',pay:'',sent:false,done:false};
+const DSTEPS=['Meet Lupa','Pick a path','The moment','The game','Reflect','Challenge','Lupa','Next step'];
+const TONE={open:'Barrier removed',partly:'Halfway there',closed:'Barrier still in place'};
+const L_OPEN="Hey, I'm Lupa. Quick question: who gets to belong, and who decides? In the next few minutes you'll step into one moment, make a call and see what changes. Pick a path, play it your way, then take one small idea into your day.";
+const L_CLOSE="That was one moment. The full workshop has more: more scenes, more choices and real ways to move from observer to participant to ChangeMaker. Inclusion begins with awareness, grows through connection and becomes real through everyday action. Ready to go further? I'll see you there.";
+const REFLECT='What is one small action you could take to help someone participate and belong?';
+const BIG='Inclusion begins with awareness, grows through connection and becomes real through everyday action. Move from observer to participant to ChangeMaker.';
+const PATHS=[
+{id:'awareness',name:'Awareness',hook:"Spot what's really in the way.",setting:'Gig night',lead:'Jaz',game:'Quick sort',
+scene:"Your group chat is buzzing about Saturday's gig. Jaz, who uses a wheelchair and books most of the group's nights out, asks: \"Anyone know if the venue is step-free?\" The event page says nothing about access.",
+resp:[['Message the venue for its access details and share the reply with everyone.','open','The venue confirms a step-free entrance and an accessible toilet. Everyone can plan, Jaz included, and next time the group asks first.'],['Ask Jaz to check with the venue herself.','partly',"Jaz may choose to check. That's her call. But the missing information is the venue's gap, not Jaz's job."],['Suggest a different night out without Jaz.','closed',"That moves Jaz instead of the barrier. Belonging shouldn't depend on someone stepping back. Try another move."]],
+why:'A disability rights view puts the focus on barriers in places, information and attitudes, not on the person. Clear access information is a basic part of planning, not a special favour.',
+cname:'Access Ace',challenge:'This week, before you share a plan, add one line of access information, or ask for it.',
+gameTitle:'Barrier or built in?',gameIntro:'Sort each example. Is it a barrier, or access built in from the start?',format:'sort',bins:['Barrier','Built in'],
+items:[['An event page with no access information',0,'Without information, people have to guess or ask. The gap is in the planning.'],['Captions switched on for the video',1,'Captions work for Deaf viewers, noisy rooms and people who prefer reading.'],['The only way in is a flight of stairs',0,'The building design is the barrier. A step-free route is access, not an extra.'],['A booking form where you can share access needs privately',1,'People choose what to share, and organisers can plan ahead.']]},
+{id:'connection',name:'Connection',hook:'Ask, listen, follow their lead.',setting:'Group project',lead:'Charlie',game:'Match pairs',
+scene:"Your team's presentation is due Friday. Charlie, who is Deaf, is leading the slide design, the strongest part of the project. But planning calls have been audio only, so Charlie's ideas arrive late, through the chat.",
+resp:[["Ask Charlie how they'd like the next call to run, then set it up that way.",'open','Charlie suggests live captions and a shared doc for decisions. Ideas land in real time, and the whole team keeps track better.'],['Send Charlie a summary after each call.','partly','Kind, but Charlie is still catching up after decisions are made. Leading means being in the conversation when it counts.'],['Speak louder and slower next time.','closed',"That's a guess, not a conversation. Charlie knows what works. Ask, don't assume. Try another move."]],
+why:"Connection starts with asking, listening and respecting someone's choices. Disabled people are experts in their own access, and often leaders in the room.",
+cname:'The Open Question',challenge:'In your next group conversation, ask one open question: "What would make this work for you?" Then follow their lead.',
+gameTitle:'Match the moment',gameIntro:'Pick a moment, then pick the response that fits it.',format:'match',order:[2,0,3,1],
+pairs:[["Someone hasn't spoken in the meeting",'Offer different ways in: chat, voice or a shared doc'],['A teammate shares an access need','Thank them, act on it and keep it private'],["You're not sure how to help",'Ask first: "Would anything make this easier?"'],['Someone says "no thanks" to help',"Respect it. It's their call."]]},
+{id:'action',name:'Everyday Action',hook:'Change the plan, not the people.',setting:'Weekend run club',lead:'Maya',game:'Build the plan',
+scene:"Your Saturday run club wants more people to join. Maya, a wheelchair racer, has offered to co-lead a new route. Last month's route had a muddy hill path, and a few regulars quietly stopped coming.",
+resp:[['Plan the new route with Maya and ask members what works for them.','open','Maya maps a smooth loop with a café stop. Regulars come back, and the club now posts route details before every run.'],['Keep the route, but tell people they can skip the hill.','partly','Better than nothing, but people still get split off. Changing the route changes it for everyone.'],['Leave it. People can find another club.','closed','That treats the route as fixed and people as optional. Try another move.']],
+why:'Everyday action makes inclusion real. The strongest changes are made with the people they affect, not for them, and they often help everyone.',
+cname:'Shape It Together',challenge:'Pick one regular thing you organise. Invite one person to shape it with you.',
+gameTitle:'Build the plan',gameIntro:'Put the steps for an inclusive meet-up in order. Move a step up or down, then check.',format:'sequence',start:[2,0,3,1],
+steps:['Ask everyone, privately, what helps them take part','Choose a place and plan that fit','Share clear access details in advance','Check in afterwards and improve next time']}];
+const TIERS=[['free','WolfPack Free','Module 00, your weekly challenge and the Includers Club','Free'],['life','Full workshop, for life','One payment. All W.O.L.F. modules and future updates, yours to keep.','One-off'],['me','Full workshop for me','All modules with Lupa: Awareness, Connection, Everyday Action and more','Price to test'],['team','For my team or company','Workshop for your team + a live or online Impact Talk + impact report','Per team'],['school','For my school','Workshop for classes + a School Impact Talk','Per school'],['gift','Gift a seat','Sponsor the workshop for a family or Person of Determination who could not otherwise join','Give']];
+const PAYS=['Free only','AED 49','AED 99','AED 199','My company would pay'];
+
+function dReset(){D.scene=null;D.gameDone=false;D.sort={};D.msel=null;D.matched=[];D.mmiss=false;D.checked=null;D.reflection='';const p=PATHS[D.path];D.seq=p&&p.start?[...p.start]:null}
+function renderDemo(){
+  const sc=$('screen'),ft=$('foot');ft.style.display='flex';
+  const p=D.path===null?null:PATHS[D.path];
+  const nb=(label,fn,dis)=>{ft.innerHTML=`<button class="btn" id="dn" ${dis?'disabled':''}>${label}</button>`;$('dn').onclick=fn};
+  const nxt=()=>{D.step++;render();sc.scrollTop=0};
+  const rd=t=>hasPref('audio')&&tts?`<button class="speak" id="rd">▶ Read to me</button>`:'';
+  const hookRd=t=>{if($('rd'))$('rd').onclick=()=>say(t)};
+  if(D.step===0){
+    sc.innerHTML=`<p class="kicker">Workshop · Module 00 · Welcome to the WolfPack</p><div class="moon sm pop">${lupa('neutral')}</div><h2>Who gets to belong?</h2><div class="bubble">${esc(L_OPEN)}</div>${rd()}<p class="note">Three minutes. One moment. Your call. Nothing you choose here is saved.</p>`;
+    hookRd(L_OPEN);nb("Let's go",nxt);return}
+  if(D.step===1){
+    sc.innerHTML=`<h2>Pick your way in.</h2><p class="soft">Three moments, three games. Start anywhere. (${D.explored.length} of 3 explored)</p>${PATHS.map((x,i)=>`<button class="pcard" data-i="${i}"><span class="kicker"><span>${esc(x.setting)}</span><span>${D.explored.includes(i)?'Done ✓':''}</span></span><b>${esc(x.name)}</b><span>${esc(x.hook)}</span><small class="soft">Game: ${esc(x.game)} →</small></button>`).join('')}`;
+    ft.innerHTML=`<button class="btn ghost" id="dn">Back to the den</button>`;$('dn').onclick=()=>go(7);
+    sc.querySelectorAll('.pcard').forEach(b=>b.onclick=()=>{D.path=+b.dataset.i;dReset();D.step=2;render();sc.scrollTop=0});return}
+  if(D.step===2){
+    const r=D.scene===null?null:p.resp[D.scene],tone=r?r[1]:'';
+    const lbl=!r?'The group, waiting on your move.':tone==='open'?`Everyone together, ${p.lead} included.`:tone==='partly'?`${p.lead} is in, but still carrying the gap.`:`A barrier now stands between ${p.lead} and the group.`;
+    sc.innerHTML=`<p class="kicker">${esc(p.name)} · ${esc(p.setting)}</p><div class="stage" role="img" aria-label="${esc(lbl)}"><div class="ppl ${tone}" aria-hidden="true">${['You',p.lead,'Alex','Ruby'].map((n,i)=>`<div class="${i===1?'lead':''}"><span>${n[0]}</span>${n}</div>`).join('')}</div><p aria-hidden="true">${r?TONE[tone]:"What happens next is up to you"}</p></div>
+    <p>${esc(p.scene)}</p><h2 style="font-size:20px">What's your move?</h2><div class="opts" role="group" aria-label="Your move">${p.resp.map((x,i)=>`<button class="resp" data-i="${i}" aria-pressed="${D.scene===i}">${esc(x[0])}</button>`).join('')}</div>
+    <div role="status" aria-live="polite">${r?react(RX[tone][0],RX[tone][1]):''}</div>
+    <details><summary>Why it matters</summary><p>${esc(p.why)}</p></details>`;
+    sc.querySelectorAll('.resp').forEach(b=>b.onclick=()=>{D.scene=+b.dataset.i;render()});
+    nb(r?'Continue':'Pick a move first',nxt,!r);if(r)fbar(tone,r[2]);return}
+  if(D.step===3){
+    let body='';
+    if(p.format==='sort'){
+      body=p.items.map((it,i)=>{const a=D.sort[i];return `<div class="gitem"><b>${esc(it[0])}</b><div class="gbtns">${p.bins.map((bn,j)=>`<button data-i="${i}" data-j="${j}" aria-pressed="${a===j}">${bn}</button>`).join('')}</div>${a===undefined?'':`<p><span class="${a===it[1]?'ok':'no'}">${a===it[1]?'Yes.':'Not quite.'}</span> ${esc(it[2])}</p>`}</div>`}).join('');
+      D.gameDone=Object.keys(D.sort).length===p.items.length;
+    }
+    if(p.format==='match'){
+      body=`<p class="kicker">Moments</p><div class="mgrid">${p.pairs.map((x,i)=>`<button class="mbtn" data-m="${i}" aria-pressed="${D.msel===i}" ${D.matched.includes(i)?'disabled':''}>${D.matched.includes(i)?'✓ ':''}${esc(x[0])}</button>`).join('')}</div><p class="kicker">Responses</p><div class="mgrid">${p.order.map(i=>`<button class="mbtn" data-r="${i}" ${D.matched.includes(i)?'disabled':''}>${D.matched.includes(i)?'✓ ':''}${esc(p.pairs[i][1])}</button>`).join('')}</div><div role="status" aria-live="polite">${D.mmiss?'<p class="no">Not quite. Try another response.</p>':''}${D.matched.length?`<p class="ok">${D.matched.length} of 4 matched</p>`:''}</div>`;
+      D.gameDone=D.matched.length===p.pairs.length;
+    }
+    if(p.format==='sequence'){
+      body=`<div class="mgrid">${D.seq.map((si,pos)=>`<div class="seq"><span>${pos+1}. ${esc(p.steps[si])}</span><button data-u="${pos}" aria-label="Move up" ${pos===0?'disabled':''}>↑</button><button data-d="${pos}" aria-label="Move down" ${pos===D.seq.length-1?'disabled':''}>↓</button></div>`).join('')}</div><button class="btn ghost" id="chk">Check my order</button><div role="status" aria-live="polite">${D.checked===null?'':D.checked?'<p class="ok">That works. Ask first, plan to fit, share details, then check in.</p>':'<p class="no">Close. Think: who do you ask before you choose anything?</p>'}</div>`;
+      D.gameDone=D.checked===true;
+    }
+    sc.innerHTML=`<h2>${esc(p.gameTitle)}</h2><p class="soft">${esc(p.gameIntro)} No score, no timer.</p>${body}${D.gameDone?react('cheerful','Nice work! That is exactly how an Includer thinks.'):''}`;
+    sc.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{D.sort[b.dataset.i]=+b.dataset.j;const y=sc.scrollTop;render();sc.scrollTop=y});
+    sc.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{D.msel=+b.dataset.m;D.mmiss=false;const y=sc.scrollTop;render();sc.scrollTop=y});
+    sc.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{if(D.msel===null)return;const r=+b.dataset.r;if(r===D.msel){D.matched.push(r);D.msel=null;D.mmiss=false}else D.mmiss=true;const y=sc.scrollTop;render();sc.scrollTop=y});
+    sc.querySelectorAll('[data-u],[data-d]').forEach(b=>b.onclick=()=>{const i=+(b.dataset.u??b.dataset.d),j=b.dataset.u!==undefined?i-1:i+1;[D.seq[i],D.seq[j]]=[D.seq[j],D.seq[i]];D.checked=null;const y=sc.scrollTop;render();sc.scrollTop=y});
+    if($('chk'))$('chk').onclick=()=>{D.checked=D.seq.every((v,i)=>v===i);render()};
+    nb(D.gameDone?'Continue':'Skip to reflection',nxt);return}
+  if(D.step===4){
+    sc.innerHTML=`<h2>Your turn to think.</h2><div style="display:flex;gap:12px;align-items:flex-start"><img src="lupa-face.jpg" alt="" style="width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none"><p>${REFLECT}</p></div><label class="f" for="rf">One small action · optional<textarea id="rf" rows="3" maxlength="300">${esc(D.reflection)}</textarea></label><p class="note">Stays on this screen only. Never saved or sent. Please leave out names.</p><details><summary>The big idea</summary><p>${BIG}</p></details>`;
+    $('rf').oninput=e=>D.reflection=e.target.value;
+    nb('My challenge',nxt);return}
+  if(D.step===5){
+    if(!D.explored.includes(D.path))D.explored.push(D.path);
+    sc.innerHTML=`<h2>Your WolfPack challenge.</h2><div class="chal"><span class="kicker" style="color:var(--co)">${esc(p.name)} · This week</span><span class="cname">🏷 ${esc(p.cname)}</span><b>${esc(p.challenge)}</b>${D.reflection.trim()?`<span><strong>Your idea:</strong> ${esc(D.reflection)}</span>`:''}</div><p class="soft">No proof to send. Just try it, and notice what changes.</p>`;
+    nb('Hear from Lupa',nxt);return}
+  if(D.step===6){
+    D.done=true;
+    sc.innerHTML=`<h2>Want more moments like that?</h2>${react('cheerful',L_CLOSE)}${rd()}`;
+    hookRd(L_CLOSE);
+    ft.innerHTML=`<button class="btn" id="dn">What's next</button>${D.explored.length<3?'<button class="btn ghost" id="an">Try another path</button>':''}`;
+    $('dn').onclick=nxt;if($('an'))$('an').onclick=()=>{D.step=1;render()};return}
+  if(D.step===7){
+    if(!D.tier)D.tier=S.role==='company'?'team':S.role==='teacher'?'school':'me';
+    if(D.sent){sc.innerHTML=`<div class="moon sm"><img src="lupa.png" alt=""></div><h2>You're in the pack${S.name?', '+esc(S.name):''}! 🐺</h2><p class="soft">Thanks. This test helps us shape the full workshop and what it should cost.</p>`;ft.innerHTML=`<button class="btn" id="dn">Back to the den</button>`;$('dn').onclick=()=>go(7);return}
+    sc.innerHTML=`<p class="kicker">Next step</p><h2>Go further with Lupa.</h2><p class="soft">Pick what fits you. No payment in this test.</p>
+    <div class="opts" role="radiogroup" aria-label="Choose an option">${TIERS.map(t=>`<label class="opt ${D.tier===t[0]?'sel':''}"><input type="radio" name="tier" value="${t[0]}" ${D.tier===t[0]?'checked':''}><span style="flex:1"><b>${t[1]}</b><small>${t[2]}</small></span><span class="kicker" style="white-space:nowrap">${t[3]}</span></label>`).join('')}</div>
+    <div style="display:grid;gap:8px"><b>What would feel fair for the full workshop?</b><div class="chips">${PAYS.map(x=>`<button class="chip" data-p="${x}" aria-pressed="${D.pay===x}">${x}</button>`).join('')}</div></div>
+    <p class="give">A share of every paid workshop supports community inclusion projects and partner NGOs.</p><p class="note">No payment in this test. When the full workshop launches: the price shown up front, no surprise renewals, cancel any time.</p>
+    ${db?'':'<p class="note">Saving your choice needs you to be signed in on claude.ai with access to this test.</p>'}<p class="note">We save your choice, price answer and role. Nothing else.</p>`;
+    sc.querySelectorAll('input[name=tier]').forEach(i=>i.onchange=()=>{D.tier=i.value;const y=sc.scrollTop;render();sc.scrollTop=y});
+    sc.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{D.pay=b.dataset.p;const y=sc.scrollTop;render();sc.scrollTop=y});
+    ft.innerHTML=`<button class="btn" id="dn" ${D.tier&&db?'':'disabled'}>I'm interested</button><button class="btn ghost" id="bk">Back to the den</button>`;
+    $('bk').onclick=()=>go(7);
+    $('dn').onclick=async()=>{$('dn').disabled=true;$('dn').textContent='Saving…';
+      try{const id=await user.id();await db.doc('interest/'+id).set({tier:D.tier,pay:D.pay,role:S.role,paths:D.explored.map(i=>PATHS[i].id),at:new Date().toISOString()});D.sent=true;if(D.tier==='gift'){G.step=0;go(12);return}render()}
+      catch(e){$('dn').disabled=false;$('dn').textContent='Try again'}};
+  }
+}
+
+const WK={unlocked:false,cur:0};
+const MSTEPS=['Gate','Intro','Learn','The moment','The game','Practice','Reflect','Challenge','Badge'];
+const WOLF4=[['W','Welcome'],['O','Open'],['L','Lead'],['F','Flourish']];
+const MODS=[
+{id:'welcome',n:1,letter:'W',name:'Welcome',mins:5,blurb:'Why welcome is a choice. Earn your first W.O.L.F. badge.',
+ hook:"Who's standing at the edge?",
+ open:"W is for Welcome. It's the first step of the W.O.L.F. journey, and it's a choice. The choice to notice someone, say hello and make them feel seen. It sounds small. It changes everything.",
+ close:"You've earned your W. Welcome is where belonging starts, but it's not the end. Next comes O for Open: opening our minds, listening to lived experience and spotting the barriers. See you there.",
+ next:'Module 02 · O · Open',
+ cards:[['Welcome is a choice','Every group has an edge. Someone by the door, someone quiet, someone new. Welcome starts when you notice them and choose to act.','"If we don\'t intentionally include, we unintentionally exclude."'],
+ ['Curiosity over judgement',"Don't guess what someone needs or wants. Ask. Then listen to the answer, and respect it, even if it's \"no thanks\".",'"Curiosity is stronger than certainty."'],
+ ['People are not the problem',"Disability shows up when a person meets a barrier. A wheelchair user meets stairs. A Deaf person meets a video with no captions. Someone using a talking device meets people who won't wait to listen.",'"People are not the problem. Barriers are. Mindsets are."']],
+ scene:{setting:'First morning at the club',lead:'Lily',others:['Oliver','Ruby'],
+  text:"It's your running club's Saturday breakfast. Lily, who is blind, has just joined with her guide dog. Everyone is chatting in small circles. She's standing near the door.",
+  labels:['The group, chatting. Lily by the door.','Lily is in the circle.','Lily is still by the door, unaware of the wave.','Lily is alone by the door.'],
+  resp:[["Walk over, say your name, and ask if she'd like to join your group, and how she likes to be guided.",'open',"Lily smiles and takes your arm at the elbow. Two minutes later she's swapping race stories with the group. You'll never forget her name now."],
+  ["Wave and smile at her from across the room.",'partly',"A kind thought, but Lily can't see it. A welcome only works if it reaches the person. Use your voice and your name."],
+  ["Leave it. The coach will introduce her later.",'closed',"Lily waits by the door for twenty minutes. Welcome isn't someone else's job. Try another move."]],
+  why:'A good welcome reaches the person in a way that works for them: your voice, your name, an open question. Ask before guiding, and never pet or distract a working guide dog.'},
+ game:{title:'Welcome or not quite?',intro:'Sort each one.',bins:['Welcome','Not quite'],items:[
+  ['Saying your name when you greet someone who is blind',0,'It tells them who is there, without them having to ask.'],
+  ["Talking to someone's companion instead of to them",1,'Speak to the person directly, even if they use an interpreter or a support worker.'],
+  ['Asking "How would you like to be introduced?"',0,'They choose how they show up. Curiosity over judgement.'],
+  ["Pushing someone's wheelchair to help, without asking",1,"A wheelchair is part of someone's personal space. Always ask first."],
+  ['Saving a seat and inviting someone into the circle',0,'Small, simple, and it changes how the whole morning feels.']]},
+ practice:{type:'words',title:'Words that welcome.',intro:"Words can open the door or close it. Tap the one you'd use.",note:'Language keeps changing. When in doubt, ask the person what they prefer.',
+  items:[['Wheelchair user','Wheelchair-bound',0,'A wheelchair gives freedom. Nobody is "bound" to it.'],['Suffers from autism','Autistic person, or person with autism',1,'Avoid "suffers". Many people prefer "autistic person". If unsure, ask what they prefer.'],['People of Determination','The handicapped',0,'In the UAE, "People of Determination" is the official term. Internationally, "people with disabilities".'],['Deaf person','Deaf and dumb',0,'"Deaf and dumb" is outdated and hurtful. Many Deaf people sign, write and speak.']]},
+ reflect:['Think of a place you go every week. Who might be standing at the edge there?','A place, not a name · optional','Where'],
+ cname:'The 3-Second Hello',challenge:'The 3-second welcome. This week, notice one person on the edge of a group. Say your name, say hello and ask one open question.',
+ after:'No proof needed. Notice how it feels, for them and for you.'},
+{id:'open',n:2,letter:'O',name:'Open',mins:6,blurb:'Swap assumptions for curiosity. Spot the barriers others miss.',
+ hook:'What are we not seeing?',
+ open:"O is for Open. Open minds notice what others miss. It means catching our own assumptions, listening to people who live it every day, and spotting the barriers hiding in plain sight. Curiosity beats fear, every time.",
+ close:"You've earned your O. Open minds spot what others miss. Next comes L for Lead: turning awareness into action, and designing with people, not for them. Leadership is a choice, not a title. See you there.",
+ next:'Module 03 · L · Lead',
+ cards:[['Spot the assumption','We all carry assumptions about what people can do, want or need. Open starts when you catch one, and swap certainty for a question.','"Curiosity is stronger than certainty."'],
+ ['Listen to lived experience','The people who face a barrier know it best. Ask them. Listen properly. Believe what they tell you, even when it surprises you.','"Nothing About Us Without Us."'],
+ ["It's about us",'About 1.3 billion people live with a disability. Most disabilities are acquired during life, through illness, injury or getting older. This is not a small group of "others". It is all of us, at some point.','"Disability is not about \'them.\' It is about us."']],
+ scene:{setting:'Planning the team family day',lead:'Tom',others:['Sophie','Ruby'],
+  text:"Your team is planning a family fun day at a beach park. In the meeting someone says: \"Let's not put pressure on Tom. His son is autistic, it'll be too much for them.\" Tom isn't in the room.",
+  labels:['The team, deciding without Tom.',"Tom's family is in, on their terms.",'Tom\'s family comes, then leaves early.',"Tom's family is left out."],
+  resp:[["Say: \"Let's not decide for them. I'll ask Tom what would help his family enjoy the day.\"",'open',"Tom says his son loves the beach. He asks for the day's plan in advance and a quiet shaded spot. The team adds both, and three other families use the quiet spot too."],
+  ["Invite Tom's family, but plan the day as usual.",'partly',"They come, but a loud DJ next to the entrance means they leave after twenty minutes. Inviting is good. Asking what helps is better."],
+  ["Agree. It's probably kinder not to invite them.",'closed',"That's a decision made about Tom's family, without them. Kindness that leaves people out is still exclusion. Try another move."]],
+  why:'Assumptions often look like kindness. The open move is to ask the family, not decide for them. Small changes, like sharing the plan early or a quiet space, often help many people.'},
+ game:{title:'Assumption or open question?',intro:'Sort each one.',bins:['Assumption','Open question'],items:[
+  ["\"She won't want to come, it's too far for her.\"",0,"That's deciding for her. She might love to come if the travel is sorted."],
+  ['"What would make it easier for you to join?"',1,'An open question. The person stays in charge of the answer.'],
+  ["\"He can't do sport, he uses a wheelchair.\"",0,'Wheelchair racers, basketball players and tennis players would like a word.'],
+  ['"Is there anything you\'d like us to know before the event?"',1,'Simple, private and respectful. People share what they choose.'],
+  ['"They\'d prefer their own separate session."',0,'Maybe, maybe not. Inclusion is strongest when people take part together. Ask.']]},
+ practice:{type:'hunt',title:'Barrier hunt.',intro:"Here's an event invite. Tap every barrier you can spot, then check.",
+  items:[['Venue: rooftop terrace, stairs only',1,'No step-free way up shuts out wheelchair users, parents with buggies and anyone with a sore knee.'],['Sign up by phone call only',1,'Phone-only shuts out many Deaf people. Offer a form, email or WhatsApp too.'],['Photos and a map of the entrance',0,'This helps people plan. Built in, not a barrier.'],['Loud music all evening, no quiet area',1,'A quiet corner helps autistic people, people with anxiety and anyone who needs a break.'],['A named contact for access questions',0,'This makes it easy to ask. Built in.'],['Video invite with no captions',1,'Captions help Deaf people, people in noisy places and people who prefer reading.']]},
+ reflect:['Think of one assumption you have made about someone, or that someone made about you. What question could replace it?','The question you could ask · optional','Your question'],
+ cname:'Story Seeker',challenge:'Listen to one lived experience. This week, watch, read or listen to a story told by a person with a disability, in their own words. Notice one thing you didn\'t know.',
+ after:'Try a Voices of Belonging story from Team AngelWolf to start.'},
+{id:'lead',n:3,letter:'L',name:'Lead',mins:6,blurb:'Turn awareness into action. Design with people, not for them.',
+ hook:'Who gets a say?',
+ open:"L is for Lead. You don't need a title to lead. Leading means noticing a barrier, asking the people it affects, and doing something about it, together. Today you'll see the difference between doing things for people and doing them with people.",
+ close:"You've earned your L. Leaders notice, ask and act, together. One letter left: F for Flourish, where inclusion stops being an event and becomes the culture. See you there.",
+ next:'Module 04 · F · Flourish',
+ cards:[['Leadership is a choice',"You don't need a job title. Anyone who notices a barrier and does something about it is leading. Noticing, listening, asking, adapting: that's leadership.",'"Leadership is a choice, not a title."'],
+ ['With, not for','The best changes are designed with the people they affect. Share the planning, share the decisions, share the credit.','"Design with people, not for them."'],
+ ['Progress over perfection',"You won't get it all right the first time. Start small, ask how it went, fix it and go again. Waiting for perfect means nothing changes.",'"Progress over perfection."']],
+ scene:{setting:'The company charity 5K',lead:'Jack',others:['Daisy','Ruby'],
+  text:"You're organising your company's charity 5K. Your manager says: \"Let's give Jack a medal for taking part and put him at the front for the photos. He uses a wheelchair, it'll be so inspiring.\" Jack races competitively at weekends.",
+  labels:['The team, planning around Jack.','Jack is co-leading the race.','Jack can take part, but nobody asked him.','Jack is a photo, not a racer.'],
+  resp:[['Ask Jack to help design the route and race categories with you.','open','Jack adds a timed wheelchair category and a smoother route. Three more colleagues sign up, and Jack wins his category. Fair and square.'],
+  ['Make sure there is a ramp at the finish line.','partly','Good access, but it was still planned for Jack, not with him. He had ideas you never heard. Ask next time.'],
+  ['Go with the photo plan. It will look great.','closed',"That's inspiration over equality. Jack came to race, not to pose. Contribution over sympathy. Try another move."]],
+  why:'TAW is not about heroes and helpers. People with disabilities are leaders, athletes and experts in their own lives. Share the power to decide, not just the photo.'},
+ game:{title:'Leading with, or doing for?',intro:'Sort each one.',bins:['Leading with','Doing for'],items:[
+  ['Asking the person to co-plan the event',0,'Shared planning. Their ideas shape it from the start.'],
+  ['Deciding what support someone needs, without asking',1,'Well meant, but it takes the choice away from them.'],
+  ['Sharing the credit when it goes well',0,'Leaders share the spotlight.'],
+  ['Speaking on behalf of a colleague with a disability, without being asked',1,'Make space for their voice instead of replacing it.'],
+  ['Asking for feedback afterwards, and changing it next time',0,'Progress over perfection. That is how good becomes great.']]},
+ practice:{type:'seq',title:'Lead one change.',intro:'Put the steps in order. Move a step up or down, then check.',start:[2,4,0,3,1],
+  steps:['Notice a barrier','Ask the people it affects','Plan the fix together','Try it out','Ask how it went, then improve'],
+  ok:'That works. Notice, ask, plan together, try, improve. Then go round again.',no:'Close. Remember: ask the people it affects before you plan anything.'},
+ reflect:['Where could you lead one small change? A meeting, a club, a class, a group chat?','One small change · optional','Your change'],
+ cname:'Change Champion',challenge:'Lead one small change. This week, fix one small barrier with the people it affects: add captions, share access details, move a meeting, change a route. Ask them first.',
+ after:'Small changes count. They add up.'},
+{id:'flourish',n:4,letter:'F',name:'Flourish',mins:6,blurb:'From taking part to truly belonging. Make inclusion the culture.',
+ hook:'What does belonging look like?',
+ open:"F is for Flourish. This is where it all comes together. Not just letting people in, but making sure everyone belongs: expected, valued and missed when they're not there. It's when inclusion stops being an event and becomes the way we live.",
+ close:"You've earned your F, and finished the W.O.L.F. journey. Welcome, Open, Lead, Flourish. And then round again, because inclusion is a circle, not a ladder. You're a ChangeMaker now. Be An Includer. Leave Nobody Out.",
+ next:'',
+ cards:[['Belonging, not just attending',"Being in the room isn't the same as belonging. Belonging is when you're expected, valued for what you bring, and missed when you're not there.",'"Belonging over attendance."'],
+ ['When it becomes normal','You know inclusion is working when nobody has to think about it. A child invites another without a second thought. A manager automatically asks: "How can we make this accessible?"','"Inclusion is not a destination. It is a way of living."'],
+ ['The circle keeps turning','Access creates opportunity. Opportunity creates participation. Participation creates contribution. Contribution creates belonging. And then it starts again.','"A circle, not a ladder."']],
+ scene:{setting:'One year later at the club',lead:'Lily',others:['Oliver','Ruby'],
+  text:"Remember Lily from the running club? A year on, she runs every Saturday and knows everyone. Now the club is choosing a new committee for next season.",
+  labels:['The club, choosing its committee.','Lily is on the committee.','Lily is asked to tell her story, but not to decide.','Lily is in the club, but not in the decisions.'],
+  resp:[["Nominate Lily. She's had great ideas about the routes all year.",'open',"Lily is elected. She adds audio route descriptions and a buddy rota. Membership grows, and new members say the club feels like family."],
+  ['Ask Lily to give a talk about being blind at the club dinner.','partly',"She might enjoy it, if she chooses to. But Lily is more than her story. She has ideas for the club. Ask what role she wants."],
+  ["Keep the committee as it is. She's already included.",'closed',"Included isn't the same as belonging. Belonging means a share in the decisions too. Try another move."]],
+  why:'Flourishing communities share more than space. They share decisions, roles and leadership. That is when inclusion becomes culture.'},
+ game:{title:'Attending or belonging?',intro:'Sort each one.',bins:['Attending','Belonging'],items:[
+  ['Invited every time, without anyone thinking twice',1,'That is belonging. It is just normal.'],
+  ['Allowed to come, but sits on the side every week',0,'In the room, but not in the group. Who could change that?'],
+  ['Asked for ideas for the next event',1,'Their voice shapes what happens next.'],
+  ['Only remembered when the newsletter needs a photo',0,'Being seen only as a story is not belonging.'],
+  ['Missed, and messaged, when not there',1,'Being missed is one of the clearest signs you belong.']]},
+ practice:{type:'promise',title:'Your Includer promise.',intro:'Pick the one promise you will keep. It goes on your badge.',
+  items:['I will save a seat and invite someone in','I will ask "What would work for you?" before I plan','I will share access details with every invite','I will speak up when someone is left out','I will listen to lived experience, and believe it']},
+ reflect:['Picture your team, class or club a year from now. What does belonging look like there?','What you picture · optional','Your picture'],
+ cname:'Make It Normal',challenge:"Make it normal. This week, add one inclusive habit to something you already do: share access details with every invite, ask \"What would work for you?\" in every plan, or save a seat every time.",
+ after:'Habits beat one-off gestures. That is how communities change.'}];
+
+const MS=MODS.map(m=>({step:0,card:0,scene:null,sort:{},prac:{},checked:false,reflection:'',done:false,seq:m.practice.start?[...m.practice.start]:null,promise:''}));
+
+function renderMod(){
+  const mod=MODS[WK.cur],M=MS[WK.cur];
+  const sc=$('screen'),ft=$('foot');ft.style.display='flex';
+  const nb=(label,fn,dis)=>{ft.innerHTML=`<button class="btn" id="dn" ${dis?'disabled':''}>${label}</button>`;$('dn').onclick=fn};
+  const nxt=()=>{M.step++;render();sc.scrollTop=0};
+  const keep=()=>{const y=sc.scrollTop;render();sc.scrollTop=y};
+  const rd=()=>hasPref('audio')&&tts?`<button class="speak" id="rd">▶ Read to me</button>`:'';
+  const hookRd=t=>{if($('rd'))$('rd').onclick=()=>say(t)};
+  const done=MS.filter(x=>x.done).length;
+  const wolf=()=>`<div class="wolf" aria-label="W.O.L.F. journey: ${done} of 4 complete">${WOLF4.map((x,i)=>`<div class="${MS[i]&&MS[i].done?'done':i===WK.cur?'now':''}"><b>${x[0]}</b><small>${x[1]}</small></div>`).join('')}</div>`;
+  const tag=`Module 0${mod.n} · ${mod.letter} · ${mod.name}`;
+  if(M.step===0){
+    sc.innerHTML=`<p class="kicker">Full workshop · Module 0${mod.n}</p><h2>${mod.letter} · ${mod.name}</h2>${wolf()}<p>About ${mod.mins} minutes. ${esc(mod.blurb)}</p>
+    <div class="lockbox"><b>🔒 Part of the full workshop</b><span>Modules 01 to 04 follow the W.O.L.F. journey: Welcome, Open, Lead, Flourish. Each one has Lupa, a real moment, a game and a weekly challenge.</span></div>
+    <p class="note">Test version. You can preview the full workshop for free, and tell us what you'd pay.</p>`;
+    ft.innerHTML=`<button class="btn" id="dn">Preview free in this test</button><button class="btn ghost" id="of">See workshop options</button>`;
+    $('dn').onclick=()=>{WK.unlocked=true;S.gate='previewed';nxt()};
+    $('of').onclick=()=>{S.gate='options';D.step=7;D.sent=false;go(10)};return}
+  if(M.step===1){
+    sc.innerHTML=`<p class="kicker">${tag}</p><div class="band patw-${mod.letter.toLowerCase()}" aria-hidden="true"><span class="letter k-${mod.letter.toLowerCase()}">${mod.letter}</span><div class="moon pop">${lupa('neutral')}</div></div><h2>${esc(mod.hook)}</h2><div class="bubble">${esc(mod.open)}</div>${rd()}`;
+    hookRd(mod.open);nb("Let's start",nxt);return}
+  if(M.step===2){
+    const c=mod.cards[M.card];
+    sc.innerHTML=`<p class="kicker">Learn · ${M.card+1} of ${mod.cards.length}</p><div class="lcard"><h2>${esc(c[0])}</h2><p>${esc(c[1])}</p><p class="quote">${esc(c[2])}</p></div><div class="pips" aria-hidden="true">${mod.cards.map((_,i)=>`<i class="${i===M.card?'on':''}"></i>`).join('')}</div>${rd()}`;
+    hookRd(c[0]+'. '+c[1]);
+    nb(M.card<mod.cards.length-1?'Next':'Into the moment',()=>{if(M.card<mod.cards.length-1){M.card++;render()}else nxt()});return}
+  if(M.step===3){
+    const p=mod.scene,r=M.scene===null?null:p.resp[M.scene],tone=r?r[1]:'';
+    const lbl=!r?p.labels[0]:tone==='open'?p.labels[1]:tone==='partly'?p.labels[2]:p.labels[3];
+    sc.innerHTML=`<p class="kicker">The moment · ${esc(p.setting)}</p><div class="stage" role="img" aria-label="${esc(lbl)}"><div class="ppl ${tone}" aria-hidden="true">${['You',p.lead,...p.others].map((n,i)=>`<div class="${i===1?'lead':''}"><span>${n[0]}</span>${n}</div>`).join('')}</div><p aria-hidden="true">${r?TONE[tone]:"What happens next is up to you"}</p></div>
+    <p>${esc(p.text)}</p><h2 style="font-size:20px">What's your move?</h2><div class="opts" role="group" aria-label="Your move">${p.resp.map((x,i)=>`<button class="resp" data-i="${i}" aria-pressed="${M.scene===i}">${esc(x[0])}</button>`).join('')}</div>
+    <div role="status" aria-live="polite">${r?react(RX[tone][0],RX[tone][1]):''}</div><details><summary>Why it matters</summary><p>${esc(p.why)}</p></details>`;
+    sc.querySelectorAll('.resp').forEach(b=>b.onclick=()=>{M.scene=+b.dataset.i;render()});
+    nb(r?'Continue':'Pick a move first',nxt,!r);if(r)fbar(tone,r[2]);return}
+  if(M.step===4){
+    const g=mod.game;
+    sc.innerHTML=`<h2>${esc(g.title)}</h2><p class="soft">${esc(g.intro)} No score, no timer.</p>${g.items.map((it,i)=>{const a=M.sort[i];return `<div class="gitem"><b>${esc(it[0])}</b><div class="gbtns">${g.bins.map((bn,j)=>`<button data-i="${i}" data-j="${j}" aria-pressed="${a===j}">${bn}</button>`).join('')}</div>${a===undefined?'':`<p><span class="${a===it[1]?'ok':'no'}">${a===it[1]?'Yes.':'Not quite.'}</span> ${esc(it[2])}</p>`}</div>`}).join('')}${Object.keys(M.sort).length===g.items.length?(g.items.every((it,k)=>M.sort[k]===it[1])?react('cheerful','All sorted. Brilliant!'):react('happy',"Good thinking. Have a look at the 'Not quite' ones.")):''}`;
+    sc.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{M.sort[b.dataset.i]=+b.dataset.j;keep()});
+    nb(Object.keys(M.sort).length===g.items.length?'Continue':'Skip ahead',nxt);return}
+  if(M.step===5){
+    const pr=mod.practice;
+    if(pr.type==='words'){
+      sc.innerHTML=`<h2>${esc(pr.title)}</h2><p class="soft">${esc(pr.intro)}</p>${pr.items.map((w,i)=>{const a=M.prac[i];return `<div class="gitem"><div class="gbtns">${[w[0],w[1]].map((t,j)=>`<button data-w="${i}" data-j="${j}" aria-pressed="${a===j}">${esc(t)}</button>`).join('')}</div>${a===undefined?'':`<p><span class="${a===w[2]?'ok':'no'}">${a===w[2]?'Good choice.':'Try the other one.'}</span> ${esc(w[3])}</p>`}</div>`}).join('')}<p class="note">${esc(pr.note)}</p>`;
+      sc.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{M.prac[b.dataset.w]=+b.dataset.j;keep()});
+    } else if(pr.type==='seq'){
+      sc.innerHTML=`<h2>${esc(pr.title)}</h2><p class="soft">${esc(pr.intro)}</p><div class="mgrid">${M.seq.map((si,pos)=>`<div class="seq"><span>${pos+1}. ${esc(pr.steps[si])}</span><button data-u="${pos}" aria-label="Move up" ${pos===0?'disabled':''}>↑</button><button data-d="${pos}" aria-label="Move down" ${pos===M.seq.length-1?'disabled':''}>↓</button></div>`).join('')}</div><button class="btn ghost" id="chk">Check my order</button><div role="status" aria-live="polite">${M.checked===false?'':M.checked==='ok'?`<p class="ok">${esc(pr.ok)}</p>`:`<p class="no">${esc(pr.no)}</p>`}</div>`;
+      sc.querySelectorAll('[data-u],[data-d]').forEach(b=>b.onclick=()=>{const i=+(b.dataset.u??b.dataset.d),j=b.dataset.u!==undefined?i-1:i+1;[M.seq[i],M.seq[j]]=[M.seq[j],M.seq[i]];M.checked=false;keep()});
+      $('chk').onclick=()=>{M.checked=M.seq.every((v,i)=>v===i)?'ok':'no';keep()};
+    } else if(pr.type==='promise'){
+      sc.innerHTML=`<h2>${esc(pr.title)}</h2><p class="soft">${esc(pr.intro)}</p><div class="opts" role="radiogroup" aria-label="Your promise">${pr.items.map((t,i)=>`<label class="opt ${M.promise===t?'sel':''}"><input type="radio" name="pr" value="${i}" ${M.promise===t?'checked':''}><span><b>${esc(t)}</b></span></label>`).join('')}</div><p class="note">Stays on this screen only. Never saved or sent.</p>`;
+      sc.querySelectorAll('input[name=pr]').forEach(r=>r.onchange=()=>{M.promise=pr.items[+r.value];keep()});
+    } else {
+      const found=pr.items.filter((it,i)=>it[1]&&M.prac[i]).length,total=pr.items.filter(it=>it[1]).length;
+      sc.innerHTML=`<h2>${esc(pr.title)}</h2><p class="soft">${esc(pr.intro)}</p><div class="invite"><p class="kicker">You're invited · Community evening</p>${pr.items.map((it,i)=>`<button class="hunt ${M.checked?(it[1]?'isb':'notb'):''}" data-h="${i}" aria-pressed="${!!M.prac[i]}" ${M.checked?'disabled':''}>${esc(it[0])}</button>${M.checked&&(it[1]||M.prac[i])?`<p class="hx"><span class="${it[1]?(M.prac[i]?'ok':'no'):'no'}">${it[1]?(M.prac[i]?'Spotted.':'Missed this one.'):'Not a barrier.'}</span> ${esc(it[2])}</p>`:''}`).join('')}</div>
+      <div role="status" aria-live="polite">${M.checked?`<p class="${found===total?'ok':'soft'}">You spotted ${found} of ${total} barriers.</p>`:''}</div>`;
+      sc.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{M.prac[b.dataset.h]=!M.prac[b.dataset.h];keep()});
+      if(!M.checked){ft.innerHTML=`<button class="btn" id="ck">Check my barriers</button><button class="btn ghost" id="dn">Skip</button>`;$('ck').onclick=()=>{M.checked=true;keep()};$('dn').onclick=nxt;return}
+    }
+    nb('Continue',nxt);return}
+  if(M.step===6){
+    const rf=mod.reflect;
+    sc.innerHTML=`<h2>Your turn to think.</h2><div style="display:flex;gap:12px;align-items:flex-start"><img src="lupa-face.jpg" alt="" style="width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none"><p>${esc(rf[0])}</p></div><label class="f" for="rf">${esc(rf[1])}<textarea id="rf" rows="3" maxlength="300">${esc(M.reflection)}</textarea></label><p class="note">Stays on this screen only. Never saved or sent. Please leave out names.</p>`;
+    $('rf').oninput=e=>M.reflection=e.target.value;nb('My challenge',nxt);return}
+  if(M.step===7){
+    sc.innerHTML=`<h2>Your WolfPack challenge.</h2><div class="chal"><span class="kicker" style="color:var(--co)">${mod.letter} · ${mod.name} · This week</span><span class="cname">🏷 ${esc(mod.cname)}</span><b>${esc(mod.challenge)}</b>${M.reflection.trim()?`<span><strong>${esc(mod.reflect[2])}:</strong> ${esc(M.reflection)}</span>`:''}</div><p class="soft">${esc(mod.after)}</p>`;
+    nb(`Claim my ${mod.letter}`,nxt);return}
+  if(M.step===8){
+    M.done=true;
+    const nm=MODS[WK.cur+1];
+    sc.innerHTML=`<div class="badge pat k-${mod.letter.toLowerCase()} ${'lf'.includes(mod.letter.toLowerCase())?'pat-':'patw-'}${mod.letter.toLowerCase()}" aria-hidden="true"><span class="bi">${mod.letter}</span></div><h2 style="text-align:center">${mod.name} · complete</h2>${wolf()}${react('cheerful',mod.close)}${rd()}${M.promise?`<div class="chal"><span class="kicker" style="color:var(--co)">My Includer promise</span><b>${esc(M.promise)}</b></div>`:''}${!nm&&MS.every(x=>x.done)?'<p class="note">W.O.L.F. journey complete. Want this for your team, school or company? Tap Workshop options.</p>':''}`;
+    hookRd(mod.close);
+    ft.innerHTML=`${nm?`<button class="btn" id="nx">Next: ${nm.letter} · ${nm.name}</button>`:''}<button class="btn ${nm?'ghost':''}" id="dn">Back to the den</button><button class="btn ghost" id="of">Workshop options</button>`;
+    if(nm)$('nx').onclick=()=>{WK.cur++;const N=MS[WK.cur];N.step=WK.unlocked?1:0;N.card=0;render();sc.scrollTop=0};
+    $('dn').onclick=()=>go(7);$('of').onclick=()=>{D.step=7;D.sent=false;go(10)};
+  }
+}
+
+const G={step:0,type:'',seats:1,to:'',msg:'',sent:false};
+const GTYPES=[['friend','Someone I know','Give the full workshop to a friend, colleague or family member.'],['forward','Pay it forward','We match your seat with a family or Person of Determination through TAW partners.'],['company','Buy one, gift one','For every team seat your company buys, one goes to the community.']];
+function renderGift(){
+  const sc=$('screen'),ft=$('foot');ft.style.display='flex';
+  const nb=(label,fn,dis)=>{ft.innerHTML=`<button class="btn" id="dn" ${dis?'disabled':''}>${label}</button>`;$('dn').onclick=fn};
+  const keep=()=>{const y=sc.scrollTop;render();sc.scrollTop=y};
+  const nxt=()=>{G.step++;render();sc.scrollTop=0};
+  if(G.step===0){
+    sc.innerHTML=`<div class="say pop">${lupa('happy',true)}<h2 class="sb">Who's the gift for?</h2></div><div class="opts" role="radiogroup" aria-label="Who the gift is for">${GTYPES.map(t=>`<label class="opt ${G.type===t[0]?'sel':''}"><input type="radio" name="gt" value="${t[0]}" ${G.type===t[0]?'checked':''}><span><b>${t[1]}</b><small>${t[2]}</small></span></label>`).join('')}</div><p class="note">Test version. No payment is taken.</p>`;
+    sc.querySelectorAll('input[name=gt]').forEach(r=>r.onchange=()=>{G.type=r.value;if(G.type==='company'&&G.seats<5)G.seats=10;keep()});
+    nb('Continue',nxt,!G.type);return}
+  if(G.step===1){
+    const opts=G.type==='company'?[5,10,25,50]:[1,2,5,10];
+    sc.innerHTML=`<div class="say pop">${lupa('curious',true)}<h2 class="sb">How many seats?</h2></div><div class="chips" role="group" aria-label="Number of seats">${opts.map(n=>`<button class="chip" data-n="${n}" aria-pressed="${G.seats===n}">${n} seat${n>1?'s':''}</button>`).join('')}</div>${G.type==='company'?`<div class="give">Your team gets <b>${G.seats}</b> seats. The community gets <b>${G.seats}</b> more. That's <b>${G.seats*2}</b> new Includers.</div>`:''}<p class="soft">Each seat is the full W.O.L.F. workshop with Lupa: Welcome, Open, Lead and Flourish.</p>`;
+    sc.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{G.seats=+b.dataset.n;keep()});
+    nb('Continue',nxt);return}
+  if(G.step===2){
+    const friend=G.type==='friend';
+    sc.innerHTML=`<div class="say pop">${lupa('happy',true)}<h2 class="sb">${friend?'Add a note?':'A word of welcome?'}</h2></div>${friend?`<label class="f" for="gto">Their first name · optional<input type="text" id="gto" maxlength="30" value="${esc(G.to)}"></label>`:''}<label class="f" for="gms">${friend?'Your message':'A short note for whoever gets the seat'} · optional<textarea id="gms" rows="3" maxlength="160">${esc(G.msg)}</textarea></label><p class="note">${friend?'In the full app you would add their email here. Not in this test.':'Gifts are anonymous. The person never sees your name unless you choose to share it.'}</p>`;
+    if($('gto'))$('gto').oninput=e=>G.to=e.target.value;$('gms').oninput=e=>G.msg=e.target.value;
+    nb('Preview the gift',nxt);return}
+  if(G.step===3){
+    const head=G.type==='friend'?(G.to.trim()?`${esc(G.to.trim())}, someone in your pack thinks you'd make a great Includer.`:'Someone in your pack thinks you would make a great Includer.'):G.type==='forward'?'Someone you have never met wants you in the pack.':`A seat from ${S.name?esc(S.name)+"'s":'a'} company, for you.`;
+    sc.innerHTML=`<p class="kicker">Gift preview</p><div class="gcard"><div class="gtop patw-o"><div class="gl">${lupa('cheerful')}</div></div><div class="gbody"><span class="kicker">A gift from the WolfPack 🐺</span><b>${head}</b>${G.msg.trim()?`<p class="gq">"${esc(G.msg.trim())}"</p>`:''}<p class="soft">Inside: the full W.O.L.F. workshop with Lupa. ${G.type==='company'?G.seats+' seats':G.seats>1?G.seats+' seats':'1 seat'}.</p><div class="wolf mini" aria-hidden="true"><div><b>W</b></div><div><b>O</b></div><div><b>L</b></div><div><b>F</b></div></div></div></div>${db?'':'<p class="note">Saving needs you to be signed in on claude.ai with access to this test.</p>'}<p class="note">We save the gift type and number of seats. Not names or messages.</p>`;
+    ft.innerHTML=`<button class="btn" id="dn" ${db?'':'disabled'}>Send gift (test)</button><button class="btn ghost" id="ed">Edit</button>`;
+    $('ed').onclick=()=>{G.step=0;render()};
+    $('dn').onclick=async()=>{$('dn').disabled=true;$('dn').textContent='Wrapping…';
+      try{const id=await user.id();await db.doc('gift/'+id).set({type:G.type,seats:G.seats,hasMessage:!!G.msg.trim(),role:S.role,at:new Date().toISOString()});G.sent=true;nxt()}
+      catch(e){$('dn').disabled=false;$('dn').textContent='Try again'}};return}
+  if(G.step===4){
+    const total=G.type==='company'?G.seats*2:G.seats;
+    sc.innerHTML=`<div class="confetti" aria-hidden="true">${Array.from({length:18},(_,i)=>`<i style="left:${(i*37)%100}%;animation-delay:${(i%6)*.12}s" class="${i%3?'':'d'}"></i>`).join('')}</div><div class="badge pop" aria-hidden="true">🎁</div><h2 style="text-align:center">You made the pack bigger.</h2>${react('cheerful',G.type==='forward'?`Thank you${S.name?', '+S.name:''}! We'll match your seat${G.seats>1?'s':''} with families and People of Determination, and let you know when ${G.seats>1?'they are':'it is'} used.`:G.type==='company'?`That's ${total} new Includers: ${G.seats} in your team and ${G.seats} in the community.`:`Your gift is on its way. Lupa can't wait to meet them.`)}<div class="give"><b>${total}</b> new Includer${total>1?'s':''} joining the WolfPack.</div>`;
+    ft.innerHTML=`<button class="btn" id="dn">Back to the den</button><button class="btn ghost" id="ag">Give another</button>`;
+    $('dn').onclick=()=>go(7);$('ag').onclick=()=>{Object.assign(G,{step:0,type:'',seats:1,to:'',msg:'',sent:false});render()};
+  }
+}
+
+(async()=>{await Promise.resolve();try{sample=await claude.use('sample')}catch(e){} try{tts=await claude.use('tts')}catch(e){} try{db=await claude.use('db');user=await claude.use('user')}catch(e){} render()})();
+$('menu').onclick=openMenu;
+$('back').onclick=()=>{if(S.step===1&&S.story>0){S.story--;render()}else if(S.step===10&&D.step>0){D.step--;render()}else if(S.step===12&&G.step>0&&G.step<4){G.step--;render()}else if(S.step===12){go(7)}else if(S.step===11){const M=MS[WK.cur];if(M.step===2&&M.card>0){M.card--;render()}else if(M.step>(WK.unlocked?1:0)){M.step--;render()}else go(7)}else if(S.step>=8)go(7);else go(S.step-1)};
+render();
+}
+</script>
+
+<script>
+(()=>{
+const P='fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+const I={'🏅':'<circle cx="12" cy="9" r="6" '+P+'/><path d="M8.5 14 7 21l5-3 5 3-1.5-7" '+P+'/>',
+'🎁':'<rect x="3" y="8" width="18" height="5" '+P+'/><path d="M5 13v8h14v-8M12 8v13M12 8C10 4 6 4 7 7c.5 1.5 5 1 5 1s4.5.5 5-1c1-3-3-3-5 1" '+P+'/>',
+'🔒':'<rect x="5" y="11" width="14" height="10" rx="2" '+P+'/><path d="M8 11V8a4 4 0 0 1 8 0v3" '+P+'/>',
+'🏷':'<path d="M3 12V4h8l10 10-8 8z" '+P+'/><circle cx="7.5" cy="8.5" r="1.5" '+P+'/>',
+'📲':'<rect x="7" y="2" width="10" height="20" rx="2" '+P+'/><path d="M11 18h2" '+P+'/>',
+'📍':'<path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z" '+P+'/><circle cx="12" cy="9" r="2.5" '+P+'/>',
+'🌍':'<circle cx="12" cy="12" r="9" '+P+'/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" '+P+'/>'};
+const RX=/(🐺️?\s?|🏅|🎁|🔒|🏷️?|📲|📍|🌍)/;
+function icons(root){
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const hits=[];let n;
+  while(n=w.nextNode())if(RX.test(n.nodeValue))hits.push(n);
+  hits.forEach(t=>{const parts=t.nodeValue.split(RX);const fr=document.createDocumentFragment();
+    parts.forEach(p=>{if(!p)return;const k=p.replace(/️|\s/g,'');
+      if(k==='🐺')return; if(I[k]){const sp=document.createElement('span');sp.innerHTML='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+I[k]+'</svg>';fr.appendChild(sp.firstChild)}
+      else fr.appendChild(document.createTextNode(p))});
+    t.parentNode.replaceChild(fr,t)});
+}
+function twoTone(root){
+  root.querySelectorAll('h1,h2').forEach(h=>{if(h.dataset.tt||h.children.length)return;const words=h.textContent.trim().split(/\s+/);h.dataset.tt=1;if(words.length<2)return;
+    const k=Math.ceil(words.length/2);h.textContent='';h.append(words.slice(0,k).join(' ')+' ');const sp=document.createElement('span');sp.className='tt2';sp.textContent=words.slice(k).join(' ');h.append(sp)});
+}
+let busy=false;
+const run=()=>{if(busy)return;busy=true;const app=document.getElementById('app');icons(app);twoTone(app);busy=false};
+new MutationObserver(()=>{if(!busy)queueMicrotask(run)}).observe(document.getElementById('app'),{childList:true,subtree:true});
+run();
+})();
+</script>
+</body>
+</html>
