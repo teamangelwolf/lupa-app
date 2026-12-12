@@ -6,10 +6,15 @@
 <title>Accessibility statement | Team AngelWolf</title>
 <meta name="description" content="How Team AngelWolf makes its websites and apps accessible, what we are still working on, and how to report a problem.">
 <style>
+@font-face{font-family:"TAW Archivo";src:url(a11y-fonts/archivo-800.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"TAW Archivo";src:url(a11y-fonts/archivo-900.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"TAW Inter";src:url(a11y-fonts/inter-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"TAW Inter";src:url(a11y-fonts/inter-500-italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:"TAW Inter";src:url(a11y-fonts/inter-700.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{--black:#0D0D0D;--silver:#B8B8B4;--red:#E10600;--reddark:#8A0300;--white:#FFFFFF;--grey:#D9D9D9}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--black);color:var(--white);font:400 18px/1.6 "Helvetica Neue",Helvetica,Arial,sans-serif}
+body{margin:0;background:var(--black);color:var(--white);font:400 18px/1.6 "TAW Inter",Inter,"Helvetica Neue",Arial,sans-serif}
 a{color:var(--white);text-decoration:underline;text-underline-offset:3px}
 a:hover{text-decoration-thickness:3px}
 :focus-visible{outline:3px solid var(--white);outline-offset:3px}
@@ -17,13 +22,13 @@ a:hover{text-decoration-thickness:3px}
 .skip:focus{top:16px}
 .side{background:var(--red);padding:28px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .side img{width:132px;height:auto;display:block}
-.side .ar{font-size:16px;font-weight:700;text-align:end}
+.side .ar{font-size:16px;font-weight:700;text-align:end;margin:0}
 .side .ar span{display:block}
 main{max-width:860px;margin:0 auto;padding:48px 24px 32px}
 .kicker{font-style:italic;font-weight:500;color:var(--silver);font-size:18px;margin:0 0 12px}
-h1{font:700 clamp(44px,9vw,96px)/0.95 "Helvetica Neue Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;text-transform:uppercase;margin:0 0 24px;letter-spacing:-0.01em}
+h1{font:900 clamp(36px,7.5vw,80px)/1 "TAW Archivo",Archivo,"Helvetica Neue",Arial,sans-serif;text-transform:uppercase;margin:0 0 24px;overflow-wrap:anywhere}
 h1 .s,h2 .s{color:var(--silver)}
-h2{font:700 clamp(28px,5vw,40px)/1.05 "Helvetica Neue Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;text-transform:uppercase;margin:0 0 14px}
+h2{font:800 clamp(24px,4.4vw,36px)/1.1 "TAW Archivo",Archivo,"Helvetica Neue",Arial,sans-serif;text-transform:uppercase;margin:0 0 14px}
 .lead{font-size:21px;max-width:44ch}
 .key{color:var(--red);font-weight:700;font-size:24px;line-height:1.3;margin:20px 0 0}
 section{margin-top:48px;padding-top:28px;border-top:1px solid #3a3a38;position:relative}
