@@ -49,6 +49,36 @@ footer{margin-top:56px;position:relative;overflow:hidden;border-top:8px solid va
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media (forced-colors:active){.stripes{display:none}.mail{border:2px solid}}
 @media print{body{background:#fff;color:#000}.side{background:#fff;border-bottom:4px solid #000}.side img{filter:invert(1)}a,.mail{color:#000;background:none}.stripes{display:none}h1 .s,h2 .s,.kicker,.meta{color:#333}.key{color:#000}}
+.tf{border-top:8px solid #E10600;background:#0D0D0D;color:#fff;margin-top:56px}
+.tf ul{list-style:none;margin:0;padding:0}
+.tf li{margin:0;padding:0}
+.tf-grid{max-width:1280px;margin:0 auto;padding:32px 20px 36px;display:grid;gap:28px}
+@media (min-width:1180px){.tf-grid{grid-template-columns:auto minmax(0,1fr);align-items:start;gap:48px}.tf-boxes{justify-content:end}}
+.tf-brand{display:flex;align-items:flex-start;gap:20px}
+.tf-logo{height:72px;width:auto;flex:none}
+.tf-name{margin:0;font:800 22px/1.05 "TAW Archivo","Arial Narrow",Arial,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.tf-name > span{display:block}
+.tf-line{margin:6px 0 0;font:800 17px/1.15 "TAW Archivo","Arial Narrow",Arial,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.tf-line > span{display:block}
+.tf-ar{margin:12px 0 0;font:400 14px/1.5 "TAW Inter",Arial,sans-serif;color:#B8B8B4}
+.tf-ar span{display:block}.tf-dot{display:none!important}
+@media (min-width:640px){.tf-logo{height:104px}.tf-brand{gap:24px}.tf-name{font-size:32px;white-space:nowrap}.tf-line{font-size:19px;white-space:nowrap}.tf-ar span{display:inline}.tf-dot{display:inline!important}}
+.tf-boxes{display:grid;gap:10px;grid-template-columns:1fr}
+@media (min-width:560px){.tf-boxes{grid-template-columns:repeat(3,max-content)}}
+.tf-box{background:#0b0b0b;border:1px solid #2b2b2b;border-bottom:3px solid #4a4a48;padding:10px 14px 12px}
+.tf-head{margin:0 0 6px;padding-left:7px;border-left:3px solid #E10600;font:800 12px/1.1 "TAW Archivo","Arial Narrow",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#B8B8B4}
+.tf a.tf-link{display:inline-flex;align-items:center;gap:7px;min-height:28px;white-space:nowrap;font:400 13.5px/1.3 "TAW Inter",Arial,sans-serif;color:#fff;text-decoration:none}
+.tf a.tf-link:hover{color:#B8B8B4}
+.tf-ic{width:15px;height:15px;flex:none;color:#E10600;transition:transform .15s}
+.tf a.tf-link:hover .tf-ic{transform:translateX(3px)}
+.tf-soc{display:flex;gap:6px}
+.tf-social{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;margin-top:2px;background:#E10600;color:#fff}
+.tf-social:hover{background:#8A0300}
+.tf-sic{width:16px;height:16px}
+.tf a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.tf-stripes{height:30px;width:33%;background:repeating-linear-gradient(135deg,#E10600 0 14px,transparent 14px 34px)}
+@media (prefers-reduced-motion:reduce){.tf-ic{transition:none}}
+@media (forced-colors:active){.tf-stripes{display:none}.tf-social{border:2px solid}}
 </style>
 </head>
 <body>
@@ -123,9 +153,6 @@ footer{margin-top:56px;position:relative;overflow:hidden;border-top:8px solid va
     <p>Prepared on 12 December 2026. Next review: June 2027.</p>
   </section>
 </main>
-<footer>
-  <div class="stripes" aria-hidden="true"></div>
-  <p class="foot"><b>TEAM ANGELWOLF × TRIBE WATSON</b> · CDA Licence No. 65</p>
-</footer>
+<footer class="tf"><div class="tf-grid"><div class="tf-brand"><img src="taw-logo-white.png" alt="Team AngelWolf logo" class="tf-logo"/><div><p class="tf-name"><span>Team AngelWolf</span><span><span style="color:#E10600">×</span> <span style="color:#B8B8B4">Tribe Watson</span></span></p><p class="tf-line"><span>Be An Includer.</span><span style="color:#E10600">Leave Nobody Out.</span></p><p class="tf-ar"><span lang="ar" dir="rtl">النسخة العربية قريبًا</span><span aria-hidden="true" class="tf-dot"> · </span><span>Arabic coming soon</span></p></div></div><div class="tf-boxes"><div class="tf-box"><p class="tf-head">Contact</p><ul><li><a href="mailto:hello@teamangelwolf.com" class="tf-link"><svg class="tf-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>hello@teamangelwolf.com</a></li><li><a href="https://teamangelwolf.com" class="tf-link"><svg class="tf-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>teamangelwolf.com</a></li></ul></div><nav aria-label="Footer" class="tf-box"><p class="tf-head" aria-hidden="true">Site</p><ul><li><a href="https://access.teamangelwolf.com" class="tf-link"><svg class="tf-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/><path d="m16 16-1.9-1.9"/></svg>TAW Inspector</a></li><li><a href="https://lupa-app-kappa.vercel.app" class="tf-link"><svg class="tf-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Lupa app</a></li></ul></nav><div class="tf-box"><p class="tf-head">Follow us</p><ul class="tf-soc"><li><a href="https://www.instagram.com/teamangelwolf" target="_blank" rel="noopener noreferrer" class="tf-social" aria-label="Team AngelWolf on Instagram (opens in a new tab)"><svg class="tf-sic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a></li><li><a href="https://www.facebook.com/TeamAngelWolf" target="_blank" rel="noopener noreferrer" class="tf-social" aria-label="Team AngelWolf on Facebook (opens in a new tab)"><svg class="tf-sic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a></li><li><a href="https://www.linkedin.com/company/team-angelwolf" target="_blank" rel="noopener noreferrer" class="tf-social" aria-label="Team AngelWolf on LinkedIn (opens in a new tab)"><svg class="tf-sic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a></li><li><a href="https://www.youtube.com/@TeamAngelWolf" target="_blank" rel="noopener noreferrer" class="tf-social" aria-label="Team AngelWolf on YouTube (opens in a new tab)"><svg class="tf-sic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg></a></li></ul></div></div></div></footer><div class="tf-stripes" aria-hidden="true"></div>
 </body>
 </html>
