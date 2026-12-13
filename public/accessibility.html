@@ -6,15 +6,22 @@
 <title>Accessibility statement | Team AngelWolf</title>
 <meta name="description" content="How Team AngelWolf makes its websites and apps accessible, what we are still working on, and how to report a problem.">
 <style>
-@font-face{font-family:"TAW Archivo";src:url(a11y-fonts/archivo-800.woff2) format("woff2");font-weight:800;font-display:swap}
-@font-face{font-family:"TAW Archivo";src:url(a11y-fonts/archivo-900.woff2) format("woff2");font-weight:900;font-display:swap}
-@font-face{font-family:"TAW Inter";src:url(a11y-fonts/inter-400.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"TAW Inter";src:url(a11y-fonts/inter-500-italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
-@font-face{font-family:"TAW Inter";src:url(a11y-fonts/inter-700.woff2) format("woff2");font-weight:700;font-display:swap}
+/* Family type pairing (same as TAW Inspector): Barlow Condensed for headings, Lexend for everything else. Self-hosted. */
+@font-face { font-family: "Barlow Condensed"; font-weight: 500 700; font-display: swap; src: url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 800 900; font-display: swap; src: url(fonts/barlow-condensed-latin-800-normal.woff2) format("woff2"); }
+@font-face { font-family: "Lexend"; font-weight: 100 400; font-display: swap; src: url(fonts/lexend-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Lexend"; font-weight: 500; font-display: swap; src: url(fonts/lexend-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "Lexend"; font-weight: 600 900; font-display: swap; src: url(fonts/lexend-latin-700-normal.woff2) format("woff2"); }
+
+
+
+
+
+
 :root{--black:#0D0D0D;--silver:#B8B8B4;--red:#E10600;--reddark:#8A0300;--white:#FFFFFF;--grey:#D9D9D9}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--black);color:var(--white);font:400 18px/1.6 "TAW Inter",Inter,"Helvetica Neue",Arial,sans-serif}
+body{margin:0;background:var(--black);color:var(--white);font:400 18px/1.6 "Lexend",Inter,"Helvetica Neue",Arial,sans-serif}
 a{color:var(--white);text-decoration:underline;text-underline-offset:3px}
 a:hover{text-decoration-thickness:3px}
 :focus-visible{outline:3px solid var(--white);outline-offset:3px}
@@ -26,9 +33,9 @@ a:hover{text-decoration-thickness:3px}
 .side .ar span{display:block}
 main{max-width:860px;margin:0 auto;padding:48px 24px 32px}
 .kicker{font-style:italic;font-weight:500;color:var(--silver);font-size:18px;margin:0 0 12px}
-h1{font:900 clamp(36px,7.5vw,80px)/1 "TAW Archivo",Archivo,"Helvetica Neue",Arial,sans-serif;text-transform:uppercase;margin:0 0 24px;overflow-wrap:anywhere}
+h1{font:900 clamp(36px,7.5vw,80px)/1 "Barlow Condensed",Archivo,"Helvetica Neue",Arial,sans-serif;text-transform:uppercase;margin:0 0 24px;overflow-wrap:anywhere}
 h1 .s,h2 .s{color:var(--silver)}
-h2{font:800 clamp(24px,4.4vw,36px)/1.1 "TAW Archivo",Archivo,"Helvetica Neue",Arial,sans-serif;text-transform:uppercase;margin:0 0 14px}
+h2{font:800 clamp(24px,4.4vw,36px)/1.1 "Barlow Condensed",Archivo,"Helvetica Neue",Arial,sans-serif;text-transform:uppercase;margin:0 0 14px}
 .lead{font-size:21px;max-width:44ch}
 .key{color:var(--red);font-weight:700;font-size:24px;line-height:1.3;margin:20px 0 0}
 section{margin-top:56px}
@@ -56,18 +63,18 @@ footer{margin-top:56px;position:relative;overflow:hidden;border-top:8px solid va
 @media (min-width:1180px){.tf-grid{grid-template-columns:auto minmax(0,1fr);align-items:start;gap:48px}.tf-boxes{justify-content:end}}
 .tf-brand{display:flex;align-items:flex-start;gap:20px}
 .tf-logo{height:72px;width:auto;flex:none}
-.tf-name{margin:0;font:800 22px/1.05 "TAW Archivo","Arial Narrow",Arial,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.tf-name{margin:0;font:800 22px/1.05 "Barlow Condensed","Arial Narrow",Arial,sans-serif;text-transform:uppercase;letter-spacing:.02em}
 .tf-name > span{display:block}
-.tf-line{margin:6px 0 0;font:800 17px/1.15 "TAW Archivo","Arial Narrow",Arial,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.tf-line{margin:6px 0 0;font:800 17px/1.15 "Barlow Condensed","Arial Narrow",Arial,sans-serif;text-transform:uppercase;letter-spacing:.02em}
 .tf-line > span{display:block}
-.tf-ar{margin:12px 0 0;font:400 14px/1.5 "TAW Inter",Arial,sans-serif;color:#B8B8B4}
+.tf-ar{margin:12px 0 0;font:400 14px/1.5 "Lexend",Arial,sans-serif;color:#B8B8B4}
 .tf-ar span{display:block}.tf-dot{display:none!important}
 @media (min-width:640px){.tf-logo{height:104px}.tf-brand{gap:24px}.tf-name{font-size:32px;white-space:nowrap}.tf-line{font-size:19px;white-space:nowrap}.tf-ar span{display:inline}.tf-dot{display:inline!important}}
 .tf-boxes{display:grid;gap:10px;grid-template-columns:1fr}
 @media (min-width:560px){.tf-boxes{grid-template-columns:repeat(3,max-content)}}
 .tf-box{background:#0b0b0b;border:1px solid #2b2b2b;border-bottom:3px solid #4a4a48;padding:10px 14px 12px}
-.tf-head{margin:0 0 6px;padding-left:7px;border-left:3px solid #E10600;font:800 12px/1.1 "TAW Archivo","Arial Narrow",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#B8B8B4}
-.tf a.tf-link{display:inline-flex;align-items:center;gap:7px;min-height:28px;white-space:nowrap;font:400 13.5px/1.3 "TAW Inter",Arial,sans-serif;color:#fff;text-decoration:none}
+.tf-head{margin:0 0 6px;padding-left:7px;border-left:3px solid #E10600;font:800 12px/1.1 "Barlow Condensed","Arial Narrow",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#B8B8B4}
+.tf a.tf-link{display:inline-flex;align-items:center;gap:7px;min-height:28px;white-space:nowrap;font:400 13.5px/1.3 "Lexend",Arial,sans-serif;color:#fff;text-decoration:none}
 .tf a.tf-link:hover{color:#B8B8B4}
 .tf-ic{width:15px;height:15px;flex:none;color:#E10600;transition:transform .15s}
 .tf a.tf-link:hover .tf-ic{transform:translateX(3px)}
